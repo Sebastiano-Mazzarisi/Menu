@@ -1,0 +1,61 @@
+{
+  "data": "2026-11-30",
+  "testo": "PRANZO DI OGGI\nCon questo freschetto, oggi ci coccoliamo con i sapori della buona cucina di casa!\nPRIMI PIATTI\n* Ditali con minestrone\n* Ditali con ceci e speck\nSECONDI PIATTI\n* Salsiccia al forno\n* Cotolette di pollo\nCONTORNI\n* Tanti contorni assortiti\nPiatti gustosi e genuini vi aspettano per la vostra pausa pranzo!\nALIMENTARI DA GIUSEPPE DAL 2010\nVia Giuseppe Di Vittorio, 7 – Gioia del Colle\nPrenota al 375 749 2362\n#AlimentariDaGiuseppe #PranzoDiOggi #GioiaDelColle #Gastronomia #CucinaPronta PausaPranzo PranzoGustoso",
+  "sezioni": [
+    {
+      "titolo": "Menu del giorno",
+      "piatti": [
+        {
+          "nome": "Con questo freschetto, oggi ci coccoliamo con i sapori della buona cucina di casa!",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "PRIMI PIATTI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Ditali con minestrone",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Ditali con ceci e speck",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "SECONDI PIATTI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Salsiccia al forno",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Cotolette di pollo",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "CONTORNI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Tanti contorni assortiti",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Piatti gustosi e genuini vi aspettano per la vostra pausa pranzo!",
+          "prezzo": "",
+          "descrizione": ""
+        }
+      ]
+    }
+  ]
+}
