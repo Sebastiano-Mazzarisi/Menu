@@ -1,0 +1,76 @@
+{
+  "data": "2026-12-02",
+  "testo": "**PRANZO DI OGGI**\nOggi tante deliziose specialità vi aspettano, con tutto il gusto della cucina di casa!\n**PRIMI PIATTI**\n- Orecchiette con broccoli\n- Penne al salmone\n- Penne con melanzane\n**PIATTI DEL GIORNO**\n- Parmigiana\n- Polpettone di pollo e verdure\n- Arrosticini abruzzesi\n- Frittata di funghi\n**CONTORNI**\n- Tanti contorni assortiti\nCosa scegliete oggi? Passate a trovarci e lasciatevi conquistare dalle nostre bontà!\n**ALIMENTARI DA GIUSEPPE DAL 2010**\nVia Giuseppe Di Vittorio, 7 – Gioia del Colle\nPrenota al 375 749 2362\n#AlimentariDaGiuseppe #PranzoDiOggi #GioiaDelColle #Gastronomia #CucinaPronta #PausaPranzo #PranzoGustoso",
+  "sezioni": [
+    {
+      "titolo": "Menu del giorno",
+      "piatti": [
+        {
+          "nome": "Oggi tante deliziose specialità vi aspettano, con tutto il gusto della cucina di casa!",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "PRIMI PIATTI**",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Orecchiette con broccoli",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Penne al salmone",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Penne con melanzane",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "PIATTI DEL GIORNO**",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Parmigiana",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Polpettone di pollo e verdure",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Arrosticini abruzzesi",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Frittata di funghi",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "CONTORNI**",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Tanti contorni assortiti",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Cosa scegliete oggi? Passate a trovarci e lasciatevi conquistare dalle nostre bontà!",
+          "prezzo": "",
+          "descrizione": ""
+        }
+      ]
+    }
+  ]
+}
