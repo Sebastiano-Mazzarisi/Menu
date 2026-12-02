@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-01",
+  "data": "2026-12-02",
   "fonte": "https://www.paneeco.it/menu",
   "sezioni": [
     {
@@ -61,27 +61,27 @@
       "titolo": "Primi Piatti del giorno",
       "piatti": [
         {
-          "nome": "Rigatoni alla carbonara",
+          "nome": "Pasta e patate con provola alla napoletana",
           "prezzo": "€6.50",
           "descrizione": ""
         },
         {
-          "nome": "Risotto con funghi champignon e zafferano",
-          "prezzo": "€7.50",
+          "nome": "Gnocchi con gorgonzola e pistacchi",
+          "prezzo": "€8.00",
           "descrizione": ""
         },
         {
-          "nome": "Orecchiette alla pastorella",
-          "prezzo": "€7.50",
-          "descrizione": "Con pomodoro fresco e ricotta"
-        },
-        {
-          "nome": "Spaghetti con tonno, olive e capperi",
+          "nome": "Rigatoni con cavolfiore e pancetta",
           "prezzo": "€8.50",
-          "descrizione": "In bianco"
+          "descrizione": ""
         },
         {
-          "nome": "Zuppa di lenticchie",
+          "nome": "Risotto con asparagi e gamberetti",
+          "prezzo": "€8.50",
+          "descrizione": ""
+        },
+        {
+          "nome": "Zuppa di ceci",
           "prezzo": "€6.00",
           "descrizione": "Con o senza pasta"
         }
@@ -91,12 +91,17 @@
       "titolo": "Secondi piatti del giorno",
       "piatti": [
         {
-          "nome": "Filetto di merluzzo gratinato con zucchina",
+          "nome": "Trancio di spada gratinato con battuto di capperi e olive",
           "prezzo": "€8.50",
-          "descrizione": "Con pan grattato e formaggio."
+          "descrizione": ""
         },
         {
-          "nome": "Bocconcini di petto di pollo con piselli",
+          "nome": "Scaloppe di lonza al limone",
+          "prezzo": "€7.50",
+          "descrizione": "2 pezzi"
+        },
+        {
+          "nome": "Bocconcini di pollo con piselli",
           "prezzo": "€7.50",
           "descrizione": ""
         }
