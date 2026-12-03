@@ -1,0 +1,67 @@
+{
+  "data": "2026-12-03",
+  "testo": "Lasagne alla bolognese\nMezze maniche cavolo e pecorino\nBrasciole al sugo\nPollo e patate al forno\nCapocollo arrosto\nPatate al forno\nCardoncelli arrosto\nCalzone di sponsali\nInvoltini di verza\nCrema di fave e bietole\nCarciofi gratinati",
+  "da_foto": "2026-12-03_online.jpg",
+  "sezioni": [
+    {
+      "titolo": "Menu del giorno",
+      "piatti": [
+        {
+          "nome": "Lasagne alla bolognese",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Mezze maniche cavolo e pecorino",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Brasciole al sugo",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Pollo e patate al forno",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Capocollo arrosto",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Patate al forno",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Cardoncelli arrosto",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Calzone di sponsali",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Involtini di verza",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Crema di fave e bietole",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Carciofi gratinati",
+          "prezzo": "",
+          "descrizione": ""
+        }
+      ]
+    }
+  ]
+}
