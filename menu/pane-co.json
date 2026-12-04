@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-03",
+  "data": "2026-12-04",
   "fonte": "https://www.paneeco.it/menu",
   "sezioni": [
     {
@@ -16,19 +16,9 @@
           "descrizione": ""
         },
         {
-          "nome": "Bietole al vapore",
-          "prezzo": "€5.50",
-          "descrizione": ""
-        },
-        {
           "nome": "Funghi pleurotus con bresaola, rucola e grana",
           "prezzo": "€6.50",
           "descrizione": ""
-        },
-        {
-          "nome": "Sfoglia di mozzarella con prosciutto cotto, insalata e philadelphia",
-          "prezzo": "€1.70",
-          "descrizione": "Al pezzo"
         },
         {
           "nome": "Farro con caponata di verdure",
@@ -61,29 +51,29 @@
       "titolo": "Primi Piatti del giorno",
       "piatti": [
         {
-          "nome": "Penne all'arrabbiata",
+          "nome": "Cannerozzetti all'amatriciana",
           "prezzo": "€6.50",
-          "descrizione": "Salsa di pomodoro, olio e peperoncino"
+          "descrizione": "Pomodoro, pancetta, vino bianco e cipolla."
         },
         {
-          "nome": "Spaghetti con pesto di pomodori secchi e ricotta e capocollo croccante",
+          "nome": "Gnocchi di patate alla sorrentina",
           "prezzo": "€8.00",
-          "descrizione": ""
+          "descrizione": "Con salsa di pomodoro, mozzarella e formaggio."
         },
         {
-          "nome": "Fricielli colorati con ragù bianco di carne e zucca",
+          "nome": "Fricielli colorati con funghi porcini in bianco",
           "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Risotto con cernia, pesce spada e asparagi",
+          "nome": "Risotto con zucca e gamberetti",
           "prezzo": "€8.50",
-          "descrizione": "In bianco"
+          "descrizione": ""
         },
         {
-          "nome": "Minestrone di verdure",
+          "nome": "Zuppa di fagioli",
           "prezzo": "€6.00",
-          "descrizione": "Zucca, cavolfiore, piselli, fagiolini, carote, zucchina, patate, sedano e melanzane Con o senza pasta"
+          "descrizione": "Con o senza pasta"
         }
       ]
     },
@@ -91,19 +81,9 @@
       "titolo": "Secondi piatti del giorno",
       "piatti": [
         {
-          "nome": "Scaloppe di lonza al limone",
-          "prezzo": "€7.50",
-          "descrizione": "2 pezzi"
-        },
-        {
-          "nome": "Filetto di merluzzo alla pizzaiola",
+          "nome": "Filetto di platessa gratinato con zucchina",
           "prezzo": "€8.50",
-          "descrizione": "Con pomodorino, capperi e origano"
-        },
-        {
-          "nome": "Alette di pollo al forno con patate",
-          "prezzo": "€7.50",
-          "descrizione": "4 pezzi"
+          "descrizione": "Pan grattato, formaggio, prezzemolo."
         }
       ]
     }
