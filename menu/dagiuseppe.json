@@ -1,0 +1,51 @@
+{
+  "data": "2026-12-04",
+  "testo": "COSA SI MANGIA DI BUONO OGGI?\nOggi il profumo del mare arriva direttamente sulla vostra tavola!\nSpaghetti con cozze e vongole\nCalamarata ai frutti di mare\nBaccalà\nFrittura di pesce\nE tante altre prelibatezze tutte da gustare!\nVi aspettiamo per un pranzo ricco di sapore!\nALIMENTARI DA GIUSEPPE DAL 2010\nVia Giuseppe Di Vittorio, 7 – Gioia del Colle\nPrenota al 3757492362\n#AlimentariDaGiuseppe #GioiaDelColle #PranzoPronto #CucinaDiMare #PesceFresco BuonAppetito",
+  "sezioni": [
+    {
+      "titolo": "Menu del giorno",
+      "piatti": [
+        {
+          "nome": "COSA SI MANGIA DI BUONO OGGI?",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Oggi il profumo del mare arriva direttamente sulla vostra tavola!",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Spaghetti con cozze e vongole",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Calamarata ai frutti di mare",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Baccalà",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Frittura di pesce",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "E tante altre prelibatezze tutte da gustare!",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Vi aspettiamo per un pranzo ricco di sapore!",
+          "prezzo": "",
+          "descrizione": ""
+        }
+      ]
+    }
+  ]
+}
