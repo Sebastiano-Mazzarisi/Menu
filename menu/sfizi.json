@@ -1,0 +1,77 @@
+{
+  "data": "2026-12-04",
+  "testo": "Patate riso e cozze\nTagliatelle al sugo con braciola\nBrasciole al sugo\nPolpettone\nSpezzatino con porcini e zucca\nCapocollo arrosto\nPatate al forno\nCardoncelli arrosto\nCalzone di scarola\nInvoltini di verza\nCrema di fave e rape\nPeperoni gratinati\nCarciofi gratinati",
+  "da_foto": "2026-12-04_online.jpg",
+  "sezioni": [
+    {
+      "titolo": "Menu del giorno",
+      "piatti": [
+        {
+          "nome": "Patate riso e cozze",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Tagliatelle al sugo con braciola",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Brasciole al sugo",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Polpettone",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Spezzatino con porcini e zucca",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Capocollo arrosto",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Patate al forno",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Cardoncelli arrosto",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Calzone di scarola",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Involtini di verza",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Crema di fave e rape",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Peperoni gratinati",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Carciofi gratinati",
+          "prezzo": "",
+          "descrizione": ""
+        }
+      ]
+    }
+  ]
+}
