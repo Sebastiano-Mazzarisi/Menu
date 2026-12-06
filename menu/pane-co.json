@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-05",
+  "data": "2026-12-06",
   "fonte": "https://www.paneeco.it/menu",
   "sezioni": [
     {
@@ -36,11 +36,6 @@
           "descrizione": "Melanzane, zucchina, carote, cetrioli e peperoni."
         },
         {
-          "nome": "Cous cous con bresaola e verdurine",
-          "prezzo": "€5.50",
-          "descrizione": "Zucchine, melanzane, carote e peperoni."
-        },
-        {
           "nome": "Insalata di pollo con prosciutto cotto, insalata e insalatina in aceto",
           "prezzo": "€5.50",
           "descrizione": ""
@@ -61,29 +56,29 @@
       "titolo": "Primi Piatti del giorno",
       "piatti": [
         {
-          "nome": "Spaghetti alla San Giovanni",
-          "prezzo": "€6.50",
-          "descrizione": "Con acciughe, capperi, pomodorino e aglio"
-        },
-        {
-          "nome": "Risotto con radicchio e gorgonzola",
+          "nome": "Risotto con zucca e stracciatella",
           "prezzo": "€7.50",
           "descrizione": ""
         },
         {
-          "nome": "Orecchiette con zucca e porcini",
+          "nome": "Fricielli colorati con salsiccia a punta di coltello e pomodorini",
           "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Cavatelli al grano arso con fagioli, cozze e pomodorino",
+          "nome": "Orecchiette e cime di rapa con pane profumato, acciughe e aglio",
           "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Minestra di verdure miste",
+          "nome": "Cavatelli al grano arso con cernia e crema di patate",
+          "prezzo": "€8.50",
+          "descrizione": "In bianco"
+        },
+        {
+          "nome": "Zuppa di legumi misti",
           "prezzo": "€6.00",
-          "descrizione": "Zucca, cavolfiore, piselli, fagiolini, carote, zucchina, patate, sedano e melanzane Con o senza pasta"
+          "descrizione": "Lenticchie, fagioli e ceci. Con o senza pasta."
         }
       ]
     },
@@ -91,14 +86,14 @@
       "titolo": "Secondi piatti del giorno",
       "piatti": [
         {
-          "nome": "Filetto di cernia gratinato con patate",
-          "prezzo": "€8.50",
-          "descrizione": "Pan grattato, formaggio e prezzemolo"
-        },
-        {
-          "nome": "Straccetti di vitello con funghi misti",
+          "nome": "Bocconcini di pollo con piselli",
           "prezzo": "€7.50",
           "descrizione": ""
+        },
+        {
+          "nome": "Filetto di merluzzo gratinato con zucchina",
+          "prezzo": "€8.50",
+          "descrizione": "Con pan grattato e formaggio."
         }
       ]
     }
