@@ -1,0 +1,61 @@
+{
+  "data": "2026-12-07",
+  "testo": "Menù di lunedì 7/12/2026\n- Zuppa di piselli\n- Fusilli al tonno\n- Farfalle con funghi e prosciutto\n- Filetto di orata alla mediterranea\n- Arista di maiale\n- Salsiccia di suino al vino bianco\n- Contorni vari\n- Insalata di mare, salmone affumicato e surimi\n- Insalate da comporre secondo i propri gusti\n- Focaccia ai dieci cereali e il resto venite a scoprirlo... vi aspettiamo!\nAperto a pranzo e a cena\nper info e ordinazioni\n349 6717644",
+  "sezioni": [
+    {
+      "titolo": "Menu del giorno",
+      "piatti": [
+        {
+          "nome": "Zuppa di piselli",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Fusilli al tonno",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Farfalle con funghi e prosciutto",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Filetto di orata alla mediterranea",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Arista di maiale",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Salsiccia di suino al vino bianco",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Contorni vari",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Insalata di mare, salmone affumicato e surimi",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Insalate da comporre secondo i propri gusti",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Focaccia ai dieci cereali e il resto venite a scoprirlo... vi aspettiamo!",
+          "prezzo": "",
+          "descrizione": ""
+        }
+      ]
+    }
+  ]
+}
