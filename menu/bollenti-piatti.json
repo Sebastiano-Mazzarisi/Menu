@@ -1,0 +1,96 @@
+{
+  "data": "2026-12-07",
+  "testo": "MENÙ DI LUNEDÌ\nPRIMI PIATTI\n●CICORIE CON POLETTINE 5,5\n●CANNELLONI ALLA CARNE 5,5\n●ORECCHIETTE CON POLPETTINE 5,5\n●CAVATELLI CREMOSI CON CECI 5,0\n●RISOTTO AI FRUTTI DI MARE 6,0\nSECONDI PIATTI\n●POLLI AL GIRARROSTO\n●BRACIOLE AL SUGO\n●COTOLETTE DI POLLO\n●SCALOPPINE DI VITELLO AI FUNGHI\n●CARCIOFI RIPIENI\n●CALZONE DI SPONZALI\n●RUSTICO TONNO POMODORO E MOZZARELLA\n●MILLEFOGLIE DI VERDURE VEGETARIANO\n●CARPACCIO DI SALMONE AL LIME E PREZZEMOLO",
+  "sezioni": [
+    {
+      "titolo": "Menu del giorno",
+      "piatti": [
+        {
+          "nome": "MENÙ DI LUNEDÌ",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "PRIMI PIATTI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●CICORIE CON POLETTINE 5,5",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●CANNELLONI ALLA CARNE 5,5",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●ORECCHIETTE CON POLPETTINE 5,5",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●CAVATELLI CREMOSI CON CECI 5,0",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●RISOTTO AI FRUTTI DI MARE 6,0",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "SECONDI PIATTI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●POLLI AL GIRARROSTO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●BRACIOLE AL SUGO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●COTOLETTE DI POLLO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●SCALOPPINE DI VITELLO AI FUNGHI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●CARCIOFI RIPIENI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●CALZONE DI SPONZALI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●RUSTICO TONNO POMODORO E MOZZARELLA",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●MILLEFOGLIE DI VERDURE VEGETARIANO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●CARPACCIO DI SALMONE AL LIME E PREZZEMOLO",
+          "prezzo": "",
+          "descrizione": ""
+        }
+      ]
+    }
+  ]
+}
