@@ -1,0 +1,92 @@
+{
+  "data": "2026-12-07",
+  "testo": "Zuppa di legumi\nPatate riso e cozze\nScialatielli carciofi e pancetta\nBaccalà alla pugliese\nPollo e patate\nRagù bianco con zucca e porcini\nCapocollo arrosto\nPatate al forno\nCardoncelli arrosto\nTiella carciofi e patate\nCalzone di scarola\nCalzone di sponsali\nInvoltini di verza\nCime di rapa e fave\nParmigiana di zucchine\nTimballo di verdure",
+  "da_foto": "2026-12-07_online.jpg",
+  "sezioni": [
+    {
+      "titolo": "Menu del giorno",
+      "piatti": [
+        {
+          "nome": "Zuppa di legumi",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Patate riso e cozze",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Scialatielli carciofi e pancetta",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Baccalà alla pugliese",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Pollo e patate",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Ragù bianco con zucca e porcini",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Capocollo arrosto",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Patate al forno",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Cardoncelli arrosto",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Tiella carciofi e patate",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Calzone di scarola",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Calzone di sponsali",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Involtini di verza",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Cime di rapa e fave",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Parmigiana di zucchine",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "Timballo di verdure",
+          "prezzo": "",
+          "descrizione": ""
+        }
+      ]
+    }
+  ]
+}
