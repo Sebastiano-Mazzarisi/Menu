@@ -5325,7 +5325,8 @@ def info_cards() -> list[tuple[Path, list]]:
 def info_fingerprint() -> str:
     """Impronta delle schede dell'ultime pagine di menu.pdf (cambia quando ne cambia una o quando
     cambiano le sue zone cliccabili, es. il -link.json della farmacia appena creato)."""
-    parts = [file_hash(card) + json.dumps(links, sort_keys=True) for card, links in info_cards()]
+    parts = [file_hash(card) + json.dumps(links, sort_keys=True) for card, links in info_cards()
+             if card.parent not in (NEWS, WEATHER)]
     return hashlib.sha256("|".join(parts).encode()).hexdigest()[:16]
 
 
@@ -5351,7 +5352,7 @@ INFO_CARD_WIDTH = 1090  # larghezza della scheda nella pagina A4 (1240): margini
 
 
 def info_pages() -> list:
-    """Ultime pagine di menu.pdf (dopo i locali): Notizie, Meteo e Farmacia, UNA PER FOGLIO, A4 come
+    """Ultime pagine di menu.pdf (dopo i locali): Farmacia, UNA PER FOGLIO, A4 come
     le altre pagine (1240x1754). La scheda (1080x1350, quella dei post) è rimpicciolita a 940 px e
     messa al centro, con margini larghi su tutti i lati: così le scritte restano lontane dai bordi
     anche se la pagina viene ritagliata in verticale 9:16 per un Reel (al centro di una A4 un
@@ -5364,6 +5365,8 @@ def info_pages() -> list:
     dx, dy = (width - card_w) // 2, (height - card_h) // 2
     pages = []
     for path, card_links in info_cards():
+        if path.parent in (NEWS, WEATHER):
+            continue  # Notizie e Meteo restano attivi altrove, ma non entrano nel PDF generale.
         page = Image.new("RGB", (width, height), (244, 239, 230))
         with Image.open(path) as opened:
             card = opened.convert("RGB").resize((card_w, card_h), Image.LANCZOS)

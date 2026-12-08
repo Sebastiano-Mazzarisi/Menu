@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-07",
+  "data": "2026-12-08",
   "fonte": "https://www.paneeco.it/menu",
   "sezioni": [
     {
@@ -16,7 +16,7 @@
           "descrizione": ""
         },
         {
-          "nome": "Cavolfiore a vapore",
+          "nome": "Bietole al vapore",
           "prezzo": "€5.50",
           "descrizione": ""
         },
@@ -34,6 +34,11 @@
           "nome": "Farro con caponata di verdure",
           "prezzo": "€5.50",
           "descrizione": "Melanzane, zucchina, carote, cetrioli e peperoni."
+        },
+        {
+          "nome": "Cous cous con bresaola e verdurine",
+          "prezzo": "€5.50",
+          "descrizione": "Zucchine, melanzane e peperoni."
         },
         {
           "nome": "Insalata di pollo con prosciutto cotto, insalata e insalatina in aceto",
@@ -56,13 +61,13 @@
       "titolo": "Primi Piatti del giorno",
       "piatti": [
         {
-          "nome": "Risotto con zucca e stracciatella",
-          "prezzo": "€7.50",
+          "nome": "Spaghetti alla carbonara",
+          "prezzo": "€6.50",
           "descrizione": ""
         },
         {
-          "nome": "Fricielli colorati con salsiccia a punta di coltello e pomodorini",
-          "prezzo": "€8.50",
+          "nome": "Fricielli colorati con zucca e stracciatella",
+          "prezzo": "€7.50",
           "descrizione": ""
         },
         {
@@ -71,14 +76,14 @@
           "descrizione": ""
         },
         {
-          "nome": "Cavatelli al grano arso con cernia e crema di patate",
+          "nome": "Risotto con asparagi e gamberetti",
           "prezzo": "€8.50",
-          "descrizione": "In bianco"
+          "descrizione": ""
         },
         {
-          "nome": "Zuppa di legumi misti",
+          "nome": "Zuppa di lenticchie",
           "prezzo": "€6.00",
-          "descrizione": "Lenticchie, fagioli e ceci. Con o senza pasta."
+          "descrizione": "Con o senza pasta"
         }
       ]
     },
@@ -86,14 +91,19 @@
       "titolo": "Secondi piatti del giorno",
       "piatti": [
         {
-          "nome": "Bocconcini di pollo con piselli",
-          "prezzo": "€7.50",
-          "descrizione": ""
-        },
-        {
           "nome": "Filetto di merluzzo gratinato con zucchina",
           "prezzo": "€8.50",
           "descrizione": "Con pan grattato e formaggio."
+        },
+        {
+          "nome": "Bombette di capocollo con verdurine",
+          "prezzo": "€7.50",
+          "descrizione": "Zucchina, carote e sedano 5 pezzi"
+        },
+        {
+          "nome": "Baccalà fritto",
+          "prezzo": "€2.50",
+          "descrizione": "al pezzo"
         }
       ]
     }

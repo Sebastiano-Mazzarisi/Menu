@@ -99,22 +99,6 @@
       ]
     },
     {
-      "id": "santoro",
-      "nome": "Santoro Gastronomia",
-      "riposo": ["martedì"],
-      "nomi_precedenti": ["Santoro (Castellana)"],
-      "telefono": "080-859.83.13",
-      "indirizzo": "Via Mazzini 28, 70013 Castellana Grotte (BA)",
-      "comune": "Castellana",
-      "url": "https://www.facebook.com/santorogastronomia",
-      "logo": "santoro.jpg",
-      "testo": {"inizia_da": "PRIMI"},
-      "fonti": [
-        {"tipo": "browser", "nome": "Facebook", "url": "https://www.facebook.com/santorogastronomia", "selettore": "[aria-posinset='1'] a[href*='/photo'] img", "selettore_testo": "[aria-posinset='1'] [data-ad-preview='message']", "scorri": true, "data": "novita", "attiva": true},
-        {"tipo": "cartella", "attiva": true}
-      ]
-    },
-    {
       "id": "pane-co",
       "nome": "Pane & Co",
       "telefono": "080-405.49.00",
@@ -157,128 +141,6 @@
       ]
     },
     {
-      "id": "abraciami",
-      "nome": "A Braciami",
-      "riposo": ["martedì"],
-      "telefono": "080-645.86.74",
-      "indirizzo": "Via Aldo Moro 46/48 - Noci",
-      "comune": "Noci",
-      "url": "https://www.facebook.com/abraciami",
-      "logo": "abraciami.jpg",
-      "testo": {"inizia_da": "PRIMI", "finisce_con": "contorni vari"},
-      "fonti": [
-        {"tipo": "browser", "nome": "Facebook", "url": "https://www.facebook.com/abraciami", "selettore": "[aria-posinset='1'] a[href*='/photo'] img", "selettore_testo": "[aria-posinset='1'] [data-ad-preview='message']", "scorri": true, "data": "novita", "attiva": true},
-        {"tipo": "cartella", "attiva": true}
-      ]
-    },
-    {
-      "id": "impasta-turi",
-      "nome": "Impasta",
-      "telefono": "377-371.01.07",
-      "indirizzo": "Via Domenico Elefante 13-15 - Turi",
-      "comune": "Turi",
-      "url": "https://www.facebook.com/impasta.bistrot",
-      "logo": "impasta.jpg",
-      "testo": {"inizia_dopo": "re:^(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\\b", "finisce_con": "Macedonia di frutta"},
-      "fonti": [
-        {"tipo": "browser", "nome": "Facebook", "url": "https://www.facebook.com/impasta.bistrot", "selettore": "[aria-posinset='1'] a[href*='/photo'] img", "selettore_testo": "[aria-posinset='1'] [data-ad-preview='message']", "scorri": true, "data": "novita", "attiva": true},
-        {"tipo": "cartella", "attiva": true}
-      ]
-    },
-    {
-      "id": "eclettico",
-      "riposo": ["martedì"],
-      "nome": "L'Eclettico Bistrot",
-      "telefono": "080-404.21.50",
-      "indirizzo": "Via Tommaso Fiore snc, 70015 Noci (BA)",
-      "comune": "Noci",
-      "url": "https://www.instagram.com/lecletticobistrot_noci/",
-      "logo": "eclettico.jpg",
-      "testo": {"inizia_dopo": "re:(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)", "finisce_prima_di": "Ordina qui", "togli": ["PRENOTA ORA", "Ordina qui"], "sostituisci": [["{", "€"]]},
-      "fonti": [
-        {
-          "tipo": "browser",
-          "nome": "Storia Instagram",
-          "url": "https://www.instagram.com/lecletticobistrot_noci/",
-          "utente": "lecletticobistrot_noci",
-          "apri_storia": true,
-          "menu_su_piu_parti": true,
-          "parti_storia": 9,
-          "richiede_recente": true,
-          "profilo": "%LOCALAPPDATA%\\AuferInstagram\\chrome",
-          "canale": "chrome",
-          "attesa_secondi": 5,
-          "attiva": true
-        },
-        {"tipo": "cartella", "attiva": true}
-      ]
-    },
-    {
-      "id": "sfizi",
-      "nome": "Sfizi - La cucina di casa",
-      "foto_come_testo": true,
-      "telefono": "320-295.21.81",
-      "indirizzo": "Via Rosselli 22, 70014 Conversano (BA)",
-      "comune": "Conversano",
-      "url": "https://www.instagram.com/sfizi22/",
-      "logo": "sfizi.jpg",
-      "testo": {"inizia_dopo": "Ecco il menu del giorno", "finisce_prima_di": "Attenzione"},
-      "fonti": [
-        {
-          "tipo": "browser",
-          "nome": "Storia Instagram",
-          "url": "https://www.instagram.com/sfizi22/",
-          "utente": "sfizi22",
-          "apri_storia": true,
-          "richiede_recente": true,
-          "profilo": "%LOCALAPPDATA%\\AuferInstagram\\chrome",
-          "canale": "chrome",
-          "attesa_secondi": 5,
-          "attiva": true
-        },
-        {"tipo": "cartella", "attiva": true}
-      ]
-    },
-    {
-      "id": "stellablu",
-      "nome": "La Stella Blu",
-      "telefono": "333-800.60.08",
-      "indirizzo": "Via della Repubblica 95, 70015 Noci (BA)",
-      "comune": "Noci",
-      "url": "https://www.facebook.com/lastellablu",
-      "logo": "stellablu.jpg",
-      "fonti": [
-        {"tipo": "browser", "nome": "Facebook", "url": "https://www.facebook.com/lastellablu", "selettore": "[aria-posinset='1'] a[href*='/photo'] img", "selettore_testo": "[aria-posinset='1'] [data-ad-preview='message']", "scorri": true, "data": "novita", "attiva": true},
-        {"tipo": "cartella", "attiva": true}
-      ]
-    },
-    {
-      "id": "dagiuseppe",
-      "nome": "Da Giuseppe",
-      "telefono": "375-749.23.62",
-      "indirizzo": "Via Giuseppe Di Vittorio 7, 70023 Gioia del Colle (BA)",
-      "comune": "Gioia del Colle",
-      "url": "https://www.facebook.com/profile.php?id=100064619451437",
-      "logo": "dagiuseppe.jpg",
-      "fonti": [
-        {"tipo": "browser", "nome": "Facebook", "url": "https://www.facebook.com/profile.php?id=100064619451437", "selettore": "[aria-posinset='1'] a[href*='/photo'] img", "selettore_testo": "[aria-posinset='1'] [data-ad-preview='message']", "scorri": true, "data": "novita", "parole_menu": ["menu", "menù", "primi", "secondi", "contorni", "del giorno", "piatti", "antipasti", "pranzo di oggi", "pranzo"], "menu_nel_testo": true, "testo_dopo": "aspettano oggi|abbiamo preparato|pronte da gustare|men[uù] di oggi|pranzo di oggi", "testo_prima_di": "^dai sapori|^passa |alimentari da giuseppe|^via |prenota|#", "attiva": true},
-        {"tipo": "cartella", "attiva": true}
-      ]
-    },
-    {
-      "id": "viaroma",
-      "nome": "Via Roma Gastronomia",
-      "telefono": "349-671.76.44",
-      "indirizzo": "Via Roma 155, 70043 Monopoli (BA)",
-      "comune": "Monopoli",
-      "url": "https://www.facebook.com/Viaromagastronomia",
-      "logo": "viaroma.jpg",
-      "fonti": [
-        {"tipo": "browser", "nome": "Facebook", "url": "https://www.facebook.com/Viaromagastronomia", "selettore": "[aria-posinset='1'] a[href*='/photo'] img", "selettore_testo": "[aria-posinset='1'] [data-ad-preview='message']", "scorri": true, "data": "novita", "menu_nel_testo": true, "testo_dopo": "^men[uù] d", "testo_prima_di": "^aperto a pranzo|per info|ordinazioni|^\\d{3}", "attiva": true},
-        {"tipo": "cartella", "attiva": true}
-      ]
-    },
-    {
       "id": "guaglio",
       "nome": "Guagliò",
       "riposo": ["lunedì"],
@@ -290,19 +152,6 @@
       "logo": "guaglio.jpg",
       "fonti": [
         {"tipo": "browser", "nome": "Facebook", "url": "https://www.facebook.com/guaglioputignano", "selettore": "[aria-posinset='1'] a[href*='/photo'] img", "selettore_testo": "[aria-posinset='1'] [data-ad-preview='message']", "scorri": true, "data": "novita", "parole_menu": ["menu", "menù", "primi", "secondi", "contorni", "del giorno", "piatti", "antipasti", "pausa pranzo", "aperti a pranzo"], "parole_escluse": ["degustazione", "festeggia", "laurea", "compleanno", "evento"], "attiva": true},
-        {"tipo": "cartella", "attiva": true}
-      ]
-    },
-    {
-      "id": "forem",
-      "nome": "Forem Bar",
-      "telefono": "080-476.78.23",
-      "indirizzo": "S.P. 240 Rutigliano-Conversano km 1.2, 70018 Rutigliano (BA)",
-      "comune": "Rutigliano",
-      "url": "https://www.facebook.com/Forembar",
-      "logo": "forem.jpg",
-      "fonti": [
-        {"tipo": "browser", "nome": "Facebook", "url": "https://www.facebook.com/Forembar", "selettore": "[aria-posinset='1'] a[href*='/photo'] img", "selettore_testo": "[aria-posinset='1'] [data-ad-preview='message']", "scorri": true, "data": "novita", "attiva": true},
         {"tipo": "cartella", "attiva": true}
       ]
     }

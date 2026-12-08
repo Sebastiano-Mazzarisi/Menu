@@ -1,0 +1,87 @@
+MENU ROSTICCERIE - MODIFICA TEMPORANEA E RIPRISTINO
+Data: 07/12/2026
+
+OBIETTIVO
+Sono state escluse temporaneamente tutte le rosticcerie che non si trovano
+a Putignano, effettuando il minor numero possibile di modifiche.
+
+BACKUP COMPLETO PRIMA DELLA MODIFICA
+C:\Dropbox\Prog\Backup_Menu_Rosticcerie\Menu_Rosticcerie_2026-12-07_204428.zip
+
+Il backup è stato verificato: contiene 3.976 file ed è leggibile.
+
+MODIFICA EFFETTUATA
+È stato modificato un solo file:
+C:\Dropbox\Prog\Menu\locali.json
+
+Non è stato modificato Menu.py e non sono stati cancellati dati storici,
+immagini, menu archiviati o altri file delle rosticcerie.
+
+Da locali.json sono state tolte temporaneamente queste 9 attività:
+- Santoro Gastronomia - Castellana
+- A Braciami - Noci
+- Impasta - Turi
+- L'Eclettico Bistrot - Noci
+- Sfizi - La cucina di casa - Conversano
+- La Stella Blu - Noci
+- Da Giuseppe - Gioia del Colle
+- Via Roma Gastronomia - Monopoli
+- Forem Bar - Rutigliano
+
+Sono rimaste operative queste 9 attività di Putignano:
+- Fantasia
+- Cibària
+- Impastamò
+- Le delizie di Michela
+- Aufer Gastronomia
+- Pane & Co
+- Bollenti piatti
+- Forno Sant'Antonio
+- Guagliò
+
+RIPRISTINO RAPIDO DELL'ELENCO COMPLETO
+1. Chiudere Menu Rosticcerie e il Monitor, se sono aperti.
+2. Aprire questo archivio:
+   C:\Dropbox\Prog\Backup_Menu_Rosticcerie\Menu_Rosticcerie_2026-12-07_204428.zip
+3. Nell'archivio aprire la cartella Menu.
+4. Copiare SOLTANTO il file locali.json.
+5. Incollarlo in C:\Dropbox\Prog\Menu e confermare la sostituzione.
+6. Avviare nuovamente Menu Rosticcerie. Alla successiva pubblicazione il sito
+   tornerà a mostrare anche le rosticcerie degli altri comuni.
+
+IMPORTANTE
+Per il ripristino normale non estrarre tutto lo ZIP: copiare soltanto
+Menu\locali.json. In questo modo eventuali modifiche fatte agli altri file dopo
+il 07/12/2026 non verranno sovrascritte.
+
+STATO DELLA PUBBLICAZIONE
+La configurazione è stata modificata localmente. Non è stata avviata
+manualmente una pubblicazione esterna su GitHub.
+
+
+SECONDA MODIFICA - FOGLI FINALI DEL PDF
+Richiesta: togliere dal PDF generale gli ultimi due fogli, Notizie e Meteo.
+
+File modificato:
+C:\Dropbox\Prog\Menu\Menu.py
+
+Modifica effettuata:
+- Notizie e Meteo non vengono più aggiunti a menu.pdf.
+- Notizie e Meteo restano attivi nelle altre funzioni del programma.
+- L'eventuale foglio Farmacia resta nel PDF.
+- L'impronta di aggiornamento del PDF ignora Notizie e Meteo, evitando di
+  rigenerare il PDF quando cambiano soltanto quei due contenuti.
+
+Per rendere visibile la modifica nel PDF già pubblicato, eseguire:
+C:\Dropbox\Prog\Menu\Rifai-solo-PDF.bat
+
+RIPRISTINO DI QUESTA SECONDA MODIFICA
+La versione precedente di Menu.py si trova nel backup completo:
+C:\Dropbox\Prog\Backup_Menu_Rosticcerie\Menu_Rosticcerie_2026-12-07_204428.zip
+
+Dentro lo ZIP: Menu\Menu.py
+
+Attenzione: sostituire Menu.py con quello dello ZIP ripristina la versione del
+07/12/2026 e può sovrascrivere eventuali modifiche successive apportate al
+programma. Prima di farlo, creare un nuovo backup se nel frattempo Menu.py è
+stato modificato ancora.
