@@ -1,0 +1,81 @@
+{
+  "data": "2026-12-09",
+  "testo": "MENÙ DI MERCOLEDI\nPRIMI PIATTI\n●MINESTRONE DI VERDURE 5,0\n●PASTA E MINESTRONE 5,0\n●PIZZA DI PATATE CON PROSCIUTTO COTTO E MOZZARELLA 5,0\n●PENNETTE ALL'ARRABBIATA 4,5\n●FUSILLI AL SALMONE 5,5\nSECONDI PIATTI\n●ROSTBEEF DI VITELLO IN SALSA ALLA GENOVESE\n●TRIANGOLO DI CARNE CON PROSCIUTTO E GALBANINO IN SALSA DI ZUCCHINE\n●SPEZZATINO DI POLLO AI PEPERONI ALLA BIRRA\n●TRIANGOLO DI PATATE ALLO SPECK\n●CALZONE CHIUSO CON SPECK, RAPE E MOZZARELLA\n●CARPACCIO DI SALMONE AL LIME E PREZZEMOLO",
+  "sezioni": [
+    {
+      "titolo": "Menu del giorno",
+      "piatti": [
+        {
+          "nome": "MENÙ DI MERCOLEDI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "PRIMI PIATTI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●MINESTRONE DI VERDURE 5,0",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●PASTA E MINESTRONE 5,0",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●PIZZA DI PATATE CON PROSCIUTTO COTTO E MOZZARELLA 5,0",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●PENNETTE ALL'ARRABBIATA 4,5",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●FUSILLI AL SALMONE 5,5",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "SECONDI PIATTI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●ROSTBEEF DI VITELLO IN SALSA ALLA GENOVESE",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●TRIANGOLO DI CARNE CON PROSCIUTTO E GALBANINO IN SALSA DI ZUCCHINE",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●SPEZZATINO DI POLLO AI PEPERONI ALLA BIRRA",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●TRIANGOLO DI PATATE ALLO SPECK",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●CALZONE CHIUSO CON SPECK, RAPE E MOZZARELLA",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●CARPACCIO DI SALMONE AL LIME E PREZZEMOLO",
+          "prezzo": "",
+          "descrizione": ""
+        }
+      ]
+    }
+  ]
+}
