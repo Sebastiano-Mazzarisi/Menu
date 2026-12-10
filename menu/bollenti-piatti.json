@@ -1,0 +1,96 @@
+{
+  "data": "2026-12-10",
+  "testo": "MENÙ DI GIOVEDÌ\nPRIMI PIATTI\n●TIMBALLO DI SPINACI CON PROSCIUTTO E MOZZARELLA 5,0\n●ORECCHIETTE CON CIME DI RAPE 5,5\n●GNOCCHI DI PATATE CON FUNGHI MISTI CON PORCINI, SPECK E SUGO DI CARNE 5,5\n●TAGLIATELLE ALLA BOLOGNESE 5,5\nSECONDI PIATTI\n●ARROSTO DI LACERTO IN CREMA DI VERDURE\n●TRAMEZZINO DI CARNE MACINATA FARCITO CON PATATE AL FORNO CON VELLUTATA DI ZUCCHINE\n●ZAMPINA DI VITELLO ARROSTO\n●STINCO DI SUINO AL PROFUMO DI PEPERONI E BIRRA ARROSTO\n●POLPETTE DI PANE AL SUGO\n●PIZZA DI PATATE\n●MELANZANE RIPIENE\n●BACCALÀ IN PASTELLA\n●TRIANGOLO DI PATATE ALLO SPECK AL FORNO\n●CALZONE CHIUSO CON RAPE, SPECK, POMODORINI E MOZZARELLA",
+  "sezioni": [
+    {
+      "titolo": "Menu del giorno",
+      "piatti": [
+        {
+          "nome": "MENÙ DI GIOVEDÌ",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "PRIMI PIATTI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●TIMBALLO DI SPINACI CON PROSCIUTTO E MOZZARELLA 5,0",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●ORECCHIETTE CON CIME DI RAPE 5,5",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●GNOCCHI DI PATATE CON FUNGHI MISTI CON PORCINI, SPECK E SUGO DI CARNE 5,5",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●TAGLIATELLE ALLA BOLOGNESE 5,5",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "SECONDI PIATTI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●ARROSTO DI LACERTO IN CREMA DI VERDURE",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●TRAMEZZINO DI CARNE MACINATA FARCITO CON PATATE AL FORNO CON VELLUTATA DI ZUCCHINE",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●ZAMPINA DI VITELLO ARROSTO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●STINCO DI SUINO AL PROFUMO DI PEPERONI E BIRRA ARROSTO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●POLPETTE DI PANE AL SUGO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●PIZZA DI PATATE",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●MELANZANE RIPIENE",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●BACCALÀ IN PASTELLA",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●TRIANGOLO DI PATATE ALLO SPECK AL FORNO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●CALZONE CHIUSO CON RAPE, SPECK, POMODORINI E MOZZARELLA",
+          "prezzo": "",
+          "descrizione": ""
+        }
+      ]
+    }
+  ]
+}
