@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-10",
+  "data": "2026-12-11",
   "fonte": "https://www.paneeco.it/menu",
   "sezioni": [
     {
@@ -12,11 +12,6 @@
         },
         {
           "nome": "Cornaletti al forno",
-          "prezzo": "€5.50",
-          "descrizione": ""
-        },
-        {
-          "nome": "Bietole al vapore",
           "prezzo": "€5.50",
           "descrizione": ""
         },
@@ -66,22 +61,27 @@
       "titolo": "Primi Piatti del giorno",
       "piatti": [
         {
-          "nome": "Penne all'arrabbiata",
+          "nome": "Penne tricolore alla boscaiola",
           "prezzo": "€6.50",
-          "descrizione": "Salsa di pomodoro, olio e peperoncino"
+          "descrizione": "Funghi misti, prosciutto cotto, carne macinata, pomodoro e besciamella."
         },
         {
-          "nome": "Risotto con vellutata di zucca e funghi champignon",
+          "nome": "Risotto con spinaci e gorgonzola",
           "prezzo": "€7.50",
           "descrizione": ""
         },
         {
-          "nome": "Spaghetti con tonno, olive e capperi",
+          "nome": "Orecchiette con cavolfiore e salsiccia",
           "prezzo": "€8.50",
-          "descrizione": "In bianco"
+          "descrizione": ""
         },
         {
-          "nome": "Minestra di piselli",
+          "nome": "Cavatelli al grano arso con cozze, gamberetti e pomodorino",
+          "prezzo": "€8.50",
+          "descrizione": ""
+        },
+        {
+          "nome": "Zuppa di ceci",
           "prezzo": "€6.00",
           "descrizione": "Con o senza pasta"
         }
@@ -91,14 +91,19 @@
       "titolo": "Secondi piatti del giorno",
       "piatti": [
         {
-          "nome": "Bocconcini di petto di pollo al limone",
+          "nome": "Tocchetti di pollo con mandorle e limone",
           "prezzo": "€7.50",
           "descrizione": ""
         },
         {
-          "nome": "Filetto di platessa con olive e pomodorini",
+          "nome": "Filetto di baccalà gratinato con battuto di olive e capperi",
           "prezzo": "€8.50",
           "descrizione": ""
+        },
+        {
+          "nome": "Bombette di capocollo con zucca e speck croccante",
+          "prezzo": "€7.50",
+          "descrizione": "5 pezzi"
         },
         {
           "nome": "Baccalà fritto",
