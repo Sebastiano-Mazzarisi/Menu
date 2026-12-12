@@ -1,0 +1,81 @@
+{
+  "data": "2026-12-12",
+  "testo": "MENÙ DI SABATO\nPRIMI PIATTI\n●TIMBALLO DI CICORIA CON PATATE SPECK E MOZZARELLA 5,0\n●LASAGNA AL FORNO 5,0\n●SPAGHETTI ALLE COZZE 5,5\n●CASERECCIA CON VELLUTATA DI DATTERINO GIALLO, SPECK E FUNGHI 5,5\nSECONDI PIATTI\n●SCALOPPINE DI VITELLO AI FUNGHI\n●COTOLETTE DI POLLO\n●INVOLTINI DI MESSICANI DI CARNE CON CREMA DI PATATE\n●POLPETTONE DI VITELLO IN CREMA DI VERDURE\n●SFORMATO DI ZUCCHINE CON SALMONE CREMOSO GRATINATO AL FORNO\n●PARMIGIANA\n●CALZONE DI SPONZALI",
+  "sezioni": [
+    {
+      "titolo": "Menu del giorno",
+      "piatti": [
+        {
+          "nome": "MENÙ DI SABATO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "PRIMI PIATTI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●TIMBALLO DI CICORIA CON PATATE SPECK E MOZZARELLA 5,0",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●LASAGNA AL FORNO 5,0",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●SPAGHETTI ALLE COZZE 5,5",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●CASERECCIA CON VELLUTATA DI DATTERINO GIALLO, SPECK E FUNGHI 5,5",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "SECONDI PIATTI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●SCALOPPINE DI VITELLO AI FUNGHI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●COTOLETTE DI POLLO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●INVOLTINI DI MESSICANI DI CARNE CON CREMA DI PATATE",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●POLPETTONE DI VITELLO IN CREMA DI VERDURE",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●SFORMATO DI ZUCCHINE CON SALMONE CREMOSO GRATINATO AL FORNO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●PARMIGIANA",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●CALZONE DI SPONZALI",
+          "prezzo": "",
+          "descrizione": ""
+        }
+      ]
+    }
+  ]
+}
