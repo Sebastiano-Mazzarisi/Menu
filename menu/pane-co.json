@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-11",
+  "data": "2026-12-12",
   "fonte": "https://www.paneeco.it/menu",
   "sezioni": [
     {
@@ -61,27 +61,27 @@
       "titolo": "Primi Piatti del giorno",
       "piatti": [
         {
-          "nome": "Penne tricolore alla boscaiola",
+          "nome": "Mezzi rigatoni all'amatriciana",
           "prezzo": "€6.50",
-          "descrizione": "Funghi misti, prosciutto cotto, carne macinata, pomodoro e besciamella."
+          "descrizione": "Pomodoro, pancetta, vino bianco e cipolla."
         },
         {
-          "nome": "Risotto con spinaci e gorgonzola",
+          "nome": "Risotto con zucca e noci",
           "prezzo": "€7.50",
           "descrizione": ""
         },
         {
-          "nome": "Orecchiette con cavolfiore e salsiccia",
+          "nome": "Orecchiette e cime di rapa con pane profumato, acciughe e aglio",
           "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Cavatelli al grano arso con cozze, gamberetti e pomodorino",
+          "nome": "Spaghetti con ragù di baccalà",
           "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Zuppa di ceci",
+          "nome": "Zuppa di lenticchie",
           "prezzo": "€6.00",
           "descrizione": "Con o senza pasta"
         }
@@ -91,14 +91,14 @@
       "titolo": "Secondi piatti del giorno",
       "piatti": [
         {
-          "nome": "Tocchetti di pollo con mandorle e limone",
+          "nome": "Scaloppe di lonza con funghi misti",
           "prezzo": "€7.50",
-          "descrizione": ""
+          "descrizione": "2 pezzi"
         },
         {
-          "nome": "Filetto di baccalà gratinato con battuto di olive e capperi",
+          "nome": "Filetto di platessa gratinato con zucchina",
           "prezzo": "€8.50",
-          "descrizione": ""
+          "descrizione": "Pan grattato, formaggio, prezzemolo."
         },
         {
           "nome": "Bombette di capocollo con zucca e speck croccante",
