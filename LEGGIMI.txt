@@ -2923,3 +2923,15 @@ Copia precedente: backup\Menu_2026-10-22_prima-del-post-unico.py
     senza menu scritto per uno di questi locali, va in dati/scartati ("tolto ...: nella foto non c'è il
     menu scritto") e il locale si ricontrolla online. Così si correggono da sole anche le foto sbagliate
     prese nei giri precedenti (com'è successo il 19/11).
+
+
+COLLEGA-FACEBOOK: MAI SU UN'ALTRA PAGINA - 13/12/2026
+Il 13/12/2026 il codice rigenerato dava accesso solo ad altre Pagine (Putignano Utile, ...):
+facebook_connect prendeva la prima della lista e il riassunto e' finito su Putignano Utile
+(post poi cancellato a mano). Ora, se tra le Pagine autorizzate non c'e' "Menu rosticcerie",
+facebook_connect si ferma con SystemExit, elenca le Pagine trovate e NON salva nulla
+(dati\facebook.json resta com'era). Rimedio: rigenerare il codice e, nella finestra di Facebook,
+"Modifica impostazioni" -> spuntare la Pagina "Menu rosticcerie".
+Nota: cambiare la password di Facebook invalida il codice (errore 190): rifare Parte 2 e 3 di
+Facebook\Collegamento-Facebook.txt.
+Copia precedente: backup\Menu_2026-12-13_prima-del-controllo-pagina.py

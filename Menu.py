@@ -9179,9 +9179,14 @@ def facebook_connect() -> None:
                          "pages_manage_engagement, read_insights, instagram_basic, instagram_content_publish.")
     wanted = [page for page in pages if FACEBOOK_PAGE.lower() in (str(page.get("username", "")).lower(), page.get("id"))
               or page.get("name", "").lower() == "menu rosticcerie"]
-    page = wanted[0] if wanted else pages[0]
     if not wanted:
-        print("Pagine trovate: " + ", ".join(p.get("name", "?") for p in pages) + f" -> uso {page.get('name')}")
+        # 13/12/2026: MAI ripiegare su un'altra Pagina (prima prendeva la prima della lista e i post
+        # sarebbero finiti per esempio su "Putignano Utile"). Il collegamento esistente resta com'era.
+        raise SystemExit("\nATTENZIONE: il codice NON da' accesso alla Pagina \"Menu rosticcerie\".\n"
+                         "Pagine autorizzate: " + ", ".join(p.get("name", "?") for p in pages) + "\n"
+                         "Nulla e' stato salvato. Rigenera il codice e, nella finestra di Facebook, premi "
+                         "\"Modifica impostazioni\" / \"Modifica accesso\" e SPUNTA la Pagina \"Menu rosticcerie\".")
+    page = wanted[0]
     DATA.mkdir(exist_ok=True)
     save_json(FACEBOOK_CONFIG, {"pagina_id": page["id"], "pagina_nome": page.get("name", ""),
                                 "token": page["access_token"], "app_id": app_id,
