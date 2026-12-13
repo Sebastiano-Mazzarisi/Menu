@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-12",
+  "data": "2026-12-13",
   "fonte": "https://www.paneeco.it/menu",
   "sezioni": [
     {
@@ -13,11 +13,6 @@
         {
           "nome": "Cornaletti al forno",
           "prezzo": "€5.50",
-          "descrizione": ""
-        },
-        {
-          "nome": "Cime di rapa a vapore",
-          "prezzo": "€6.50",
           "descrizione": ""
         },
         {
@@ -61,13 +56,13 @@
       "titolo": "Primi Piatti del giorno",
       "piatti": [
         {
-          "nome": "Mezzi rigatoni all'amatriciana",
-          "prezzo": "€6.50",
-          "descrizione": "Pomodoro, pancetta, vino bianco e cipolla."
+          "nome": "Tagliatella paglia e fieno alla boscaiola",
+          "prezzo": "€7.00",
+          "descrizione": "Con macinato di carne, pancetta, funghi misti, prosciutto cotto, salsa di pomodoro e besciamella"
         },
         {
-          "nome": "Risotto con zucca e noci",
-          "prezzo": "€7.50",
+          "nome": "Fricielli colorati con zucca e speck",
+          "prezzo": "€8.00",
           "descrizione": ""
         },
         {
@@ -76,12 +71,12 @@
           "descrizione": ""
         },
         {
-          "nome": "Spaghetti con ragù di baccalà",
+          "nome": "Risotto con gamberetti e pesto di rucola",
           "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Zuppa di lenticchie",
+          "nome": "Zuppa di ceci",
           "prezzo": "€6.00",
           "descrizione": "Con o senza pasta"
         }
@@ -96,14 +91,14 @@
           "descrizione": "2 pezzi"
         },
         {
-          "nome": "Filetto di platessa gratinato con zucchina",
+          "nome": "Filetto di merluzzo con pomodorini, capperi, olive e pan gratatto",
           "prezzo": "€8.50",
-          "descrizione": "Pan grattato, formaggio, prezzemolo."
+          "descrizione": ""
         },
         {
-          "nome": "Bombette di capocollo con zucca e speck croccante",
+          "nome": "Fusi di pollo al forno con piselli",
           "prezzo": "€7.50",
-          "descrizione": "5 pezzi"
+          "descrizione": "2 pezzi"
         },
         {
           "nome": "Baccalà fritto",
