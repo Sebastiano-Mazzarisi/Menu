@@ -425,10 +425,10 @@ function openCard(i,dir){cur=i;const s=DATA.shops[i],r=DATA.results[i];logClick(
   const ph=document.getElementById('phone');ph.hidden=!s.telefono;ph.title=s.telefono||'';ph.href='tel:'+(s.telefono||'').replace(/[^+\d]/g,'');
   const mp=document.getElementById('map');mp.hidden=!s.indirizzo;mp.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.nome.replace(/\s*\(.*\)/,'')+', '+(s.indirizzo||''));
   const so=document.getElementById('source');so.hidden=!s.url;so.href=s.url||'';
-  /* "Testo" solo dove serve: c'è un menu e il locale non ha "testo": {"attivo": false} (scritti a mano) */
+  /* "Testo" solo dove serve: c'è un menu; per i locali scritti a mano ("testo": {"attivo": false}) solo se il PC l'ha letto (lettura IA) */
   /* finché è in prova il pulsante si vede solo all'amministratore (?v=57 / admin.html); con
      "testo_per_tutti": true in locali.json > impostazioni lo vedono tutti */
-  const nt=document.getElementById('notes');nt.hidden=attesa||!(ADMIN||DATA.testo_per_tutti)||(s.testo||{}).attivo===false||!(r.image||(r.sections||[]).length);
+  const nt=document.getElementById('notes');nt.hidden=attesa||!(ADMIN||DATA.testo_per_tutti)||((s.testo||{}).attivo===false&&!r.testo)||!(r.image||(r.sections||[]).length);
   document.getElementById('sourceL').textContent=/instagram\./.test(s.url||'')?'Instagram':/facebook\./.test(s.url||'')?'Facebook':'Sito';
   const k=ORDER.indexOf(i);document.getElementById('pos').textContent=k>=0?(k+1)+' di '+ORDER.length:'';
   if(!dlg.open){dpPlace();dlg.showModal()}

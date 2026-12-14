@@ -1,0 +1,43 @@
+MANUALE - LETTURA DEI MENU SCRITTI A MANO (Menu.py + Ollama)
+=============================================================
+
+A COSA SERVE
+Alcune rosticcerie (es. Fantasia) scrivono il menu a mano, anche col gesso su una lavagna.
+L'OCR di Windows, che Menu usa per le foto, legge solo lo stampatello e lì non tira fuori niente.
+La lettura IA usa un modello che "guarda" la foto e trascrive il menu riga per riga.
+Il testo letto compare nel pulsante "Testo" della scheda del sito Menu e viene trovato dalla
+ricerca di Putignano Utile (es. cercando "lenticchie").
+
+COSA SERVE
+- Ollama, programma gratuito che fa girare il modello sul tuo PC (usa la scheda grafica).
+  Niente account, niente carta di credito, niente costi: le foto non escono dal PC.
+- Il modello qwen2.5vl:7b (circa 6 GB, si scarica una volta sola).
+
+INSTALLAZIONE (una volta sola)
+1. Scarica e installa Ollama da https://ollama.com (Download > Windows), lasciando le scelte proposte.
+   Dopo l'installazione Ollama resta acceso in basso a destra (icona del lama) e si avvia con Windows.
+2. Doppio clic su Installa-lettore-IA.bat nella cartella Menu:
+   scarica il modello e prova a leggere la foto di Fantasia, mostrando il testo letto.
+
+USO
+Non devi fare niente: a ogni giro Menu.py legge con l'IA
+- i locali segnati come "scritti a mano" in locali.json ("testo": {"attivo": false}):
+  oggi Fantasia, Le delizie di Michela, Forno Sant'Antonio;
+- qualunque altra foto in cui l'OCR di Windows legge meno di 8 parole.
+Ogni foto si legge una volta sola (la prima volta può volerci un minuto), poi il testo resta
+in memoria in dati\ocr.json.
+
+PROVA A MANO SU UNA FOTO
+   python Menu.py --leggi-ia menu\fantasia.jpg
+
+IMPOSTAZIONI (facoltative, in locali.json > impostazioni)
+   "lettura_ia": {"attiva": true, "modello": "qwen2.5vl:7b", "indirizzo": "http://localhost:11434"}
+- "attiva": false spegne la lettura IA;
+- "modello": un altro modello di Ollama che legge le immagini (va scaricato con "ollama pull <nome>");
+- per fare usare l'IA a un locale che non scrive a mano: nel locale  "testo": {"lettore": "ia"}.
+
+SE QUALCOSA NON VA
+- Ollama spento o non installato: Menu continua come prima, senza errori (solo OCR di Windows).
+- "manca il modello" nella finestra di Menu: lancia di nuovo Installa-lettore-IA.bat.
+- Una parola letta male che si ripete: aggiungila a "correzioni_ocr" in locali.json, es.
+  ["fimghi", "funghi"]; vale per tutti i locali.

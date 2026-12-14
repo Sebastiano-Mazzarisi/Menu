@@ -1292,6 +1292,131 @@ def ocr_image(path: Path) -> str:
     return " ".join(ocr_lines(path).split())
 
 
+# ---------------------------------------------------------------------------------------------
+# LETTURA CON L'INTELLIGENZA ARTIFICIALE SUL PC (Ollama) - per i menu scritti a mano (es. la
+# lavagna col gesso di Fantasia), che l'OCR di Windows non sa leggere. Tutto gira sul PC: niente
+# account, niente internet, niente costi. Se Ollama non c'è o è spento, si va avanti come prima.
+# Impostazioni (facoltative) in locali.json > impostazioni:
+#     "lettura_ia": {"attiva": true, "modello": "qwen2.5vl:7b", "indirizzo": "http://localhost:11434"}
+# Quando si usa (menu_photo_text):
+#   - locali con "testo": {"attivo": false} (scritti a mano) o "testo": {"lettore": "ia"};
+#   - qualunque altra foto da cui l'OCR di Windows tira fuori meno di AI_MIN_WORDS parole vere.
+# Il risultato è ricordato in dati/ocr.json per impronta della foto e modello: ogni foto si legge
+# una volta sola. Un errore (Ollama spento, tempo scaduto) NON viene ricordato: si riprova al giro dopo.
+# ---------------------------------------------------------------------------------------------
+AI_DEFAULTS = {"attiva": True, "modello": "qwen2.5vl:7b", "indirizzo": "http://localhost:11434"}
+AI_MIN_WORDS = 8          # meno parole vere di così dall'OCR di Windows = foto "difficile"
+AI_TIMEOUT = 600          # secondi per una foto (la prima volta il modello va caricato in memoria)
+AI_NONE = "NESSUN MENU"   # risposta del modello quando nella foto non c'è un menu scritto
+AI_PROMPT = (
+    "Questa è la foto del menu del giorno di una rosticceria italiana, spesso scritto a mano "
+    "(anche col gesso su una lavagna). Trascrivi ESATTAMENTE il testo scritto, in italiano, "
+    "una voce per riga, nello stesso ordine della foto, con i prezzi come sono scritti "
+    "(es. € 5,50). Scrivi i titoli di sezione (es. PRIMI, SECONDI, CONTORNI) su una riga da soli. "
+    "Correggi solo le parole che la grafia rende incerte, scegliendo il nome di piatto italiano "
+    "più probabile. Non aggiungere niente che non sia scritto: niente commenti, niente "
+    "spiegazioni, niente elenchi puntati, niente grassetti. Se nella foto non c'è un menu "
+    "scritto rispondi soltanto: " + AI_NONE)
+_ai_state: dict[str, Any] = {}
+
+
+def ai_settings() -> dict[str, Any]:
+    return {**AI_DEFAULTS, **(read_json(CONFIG, {}).get("impostazioni", {}).get("lettura_ia", {}) or {})}
+
+
+def ai_available(settings: dict[str, Any]) -> bool:
+    """Ollama risponde e ha il modello? (controllato al massimo una volta ogni 10 minuti)."""
+    now = time.time()
+    if _ai_state.get("checked", 0) > now - 600:
+        return bool(_ai_state.get("ok"))
+    ok = False
+    try:
+        with urllib.request.urlopen(settings["indirizzo"].rstrip("/") + "/api/tags", timeout=3) as answer:
+            names = [m.get("name", "") for m in json.loads(answer.read().decode("utf-8")).get("models", [])]
+        wanted = settings["modello"]
+        ok = any(n == wanted or n.split(":")[0] == wanted.split(":")[0] and ":" not in wanted
+                 or n == wanted + ":latest" for n in names)
+        if not ok:
+            print(f"  Lettura IA: in Ollama manca il modello {wanted} (Installa-lettore-IA.bat)")
+    except Exception:
+        ok = False  # Ollama non installato o spento: nessun messaggio, si va avanti con l'OCR di Windows
+    _ai_state.update(checked=now, ok=ok)
+    return ok
+
+
+def ai_lines(path: Path, force: bool = False) -> str:
+    """Testo del menu letto dalla foto con il modello di Ollama, RIGA PER RIGA. "" se non si può."""
+    settings = ai_settings()
+    if not settings.get("attiva", True) or not path or not path.exists():
+        return ""
+    key = "ia1:" + settings["modello"] + ":" + file_hash(path)
+    cache = read_json(OCR_CACHE, {})
+    if key in cache and not force:
+        return cache[key]
+    if not ai_available(settings):
+        return ""
+    import base64
+    try:  # foto non più grande di 1600 punti: il modello legge bene ed è più veloce
+        from PIL import Image
+        import io
+        with Image.open(path) as picture:
+            picture = picture.convert("RGB")
+            picture.thumbnail((1600, 1600))
+            buffer = io.BytesIO()
+            picture.save(buffer, "JPEG", quality=92)
+            data = buffer.getvalue()
+    except Exception:
+        data = path.read_bytes()
+    body = {"model": settings["modello"], "stream": False, "keep_alive": "2m",
+            "options": {"temperature": 0, "num_ctx": 8192},
+            "messages": [{"role": "user", "content": AI_PROMPT, "images": [base64.b64encode(data).decode("ascii")]}]}
+    started = time.time()
+    try:
+        request = urllib.request.Request(settings["indirizzo"].rstrip("/") + "/api/chat",
+                                         data=json.dumps(body).encode("utf-8"),
+                                         headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(request, timeout=AI_TIMEOUT) as answer:
+            reply = json.loads(answer.read().decode("utf-8")).get("message", {}).get("content", "")
+    except Exception as exc:
+        print(f"  Lettura IA non riuscita ({path.name}): {exc}")
+        return ""
+    # pulizia: niente simboli di formattazione, niente righe vuote ripetute
+    kept: list[str] = []
+    for line in str(reply).splitlines():
+        line = re.sub(r"^[\s>#*•·\-–]+", "", line).replace("**", "").replace("__", "")
+        line = " ".join(line.split()).strip("` ")
+        if line or (kept and kept[-1]):
+            kept.append(line)
+    text = "\n".join(kept).strip()
+    if text.upper().strip(" .") == AI_NONE or AI_NONE in text.upper() and len(text) < 40:
+        text = ""
+    print(f"  Lettura IA di {path.name}: {len(text.splitlines())} righe in {time.time() - started:.0f} s")
+    cache = read_json(OCR_CACHE, {})  # riletta: intanto può averla aggiornata un'altra foto
+    cache[key] = text
+    save_json(OCR_CACHE, dict(list(cache.items())[-200:]))
+    return text
+
+
+def real_words(text: str) -> int:
+    return len(re.findall(r"[A-Za-zÀ-ÿ]{3,}", text or ""))
+
+
+def menu_photo_text(path: Path | None, shop: dict[str, Any]) -> str:
+    """Testo del MENU scritto nella foto, riga per riga, per il pulsante "Testo" del sito, il
+    riassunto e la ricerca di Putignano Utile: OCR di Windows e, per i menu scritti a mano o quando
+    l'OCR legge poco, la lettura con l'intelligenza artificiale sul PC (Ollama)."""
+    if not path or not path.is_file():
+        return ""
+    rules = shop.get("testo", {}) or {}
+    a_mano = rules.get("attivo", True) is False or rules.get("lettore") == "ia"
+    text = "" if a_mano else ocr_lines(path)
+    if a_mano or real_words(text) < AI_MIN_WORDS:
+        letto = ai_lines(path)
+        if real_words(letto) > real_words(text):
+            return letto
+    return text
+
+
 DAY_NAMES = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
 REST_STATE = DATA / "riposi.json"
 
@@ -2997,10 +3122,10 @@ function openCard(i,dir){cur=i;const s=DATA.shops[i],r=DATA.results[i];logClick(
   const ph=document.getElementById('phone');ph.hidden=!s.telefono;ph.title=s.telefono||'';ph.href='tel:'+(s.telefono||'').replace(/[^+\d]/g,'');
   const mp=document.getElementById('map');mp.hidden=!s.indirizzo;mp.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.nome.replace(/\s*\(.*\)/,'')+', '+(s.indirizzo||''));
   const so=document.getElementById('source');so.hidden=!s.url;so.href=s.url||'';
-  /* "Testo" solo dove serve: c'è un menu e il locale non ha "testo": {"attivo": false} (scritti a mano) */
+  /* "Testo" solo dove serve: c'è un menu; per i locali scritti a mano ("testo": {"attivo": false}) solo se il PC l'ha letto (lettura IA) */
   /* finché è in prova il pulsante si vede solo all'amministratore (?v=57 / admin.html); con
      "testo_per_tutti": true in locali.json > impostazioni lo vedono tutti */
-  const nt=document.getElementById('notes');nt.hidden=attesa||!(ADMIN||DATA.testo_per_tutti)||(s.testo||{}).attivo===false||!(r.image||(r.sections||[]).length);
+  const nt=document.getElementById('notes');nt.hidden=attesa||!(ADMIN||DATA.testo_per_tutti)||((s.testo||{}).attivo===false&&!r.testo)||!(r.image||(r.sections||[]).length);
   document.getElementById('sourceL').textContent=/instagram\./.test(s.url||'')?'Instagram':/facebook\./.test(s.url||'')?'Facebook':'Sito';
   const k=ORDER.indexOf(i);document.getElementById('pos').textContent=k>=0?(k+1)+' di '+ORDER.length:'';
   if(!dlg.open){dpPlace();dlg.showModal()}
@@ -3332,11 +3457,11 @@ def generate_html(settings: dict[str, Any], shops: list[dict[str, Any]], results
         picture = ROOT / item["image"] if item.get("image") else None
         if picture and picture.is_file():
             item["v"] = file_hash(picture)[:10]
-            # testo letto nella foto (OCR di Windows, già in memoria in dati/ocr.json): lo mostra il
-            # pulsante "Testo" (taccuino) della scheda, tagliato secondo le regole "testo" del locale
-            # in locali.json. Se manca, il telefono prova a leggerlo da sé. Con "attivo": false
-            # (menu scritti a mano) il pulsante non c'è e la foto non viene letta.
-            text = ocr_lines(picture) if shop.get("testo", {}).get("attivo", True) else ""
+            # testo letto nella foto (OCR di Windows o, per i menu scritti a mano, lettura IA sul PC;
+            # già in memoria in dati/ocr.json): lo mostra il pulsante "Testo" (taccuino) della scheda,
+            # tagliato secondo le regole "testo" del locale in locali.json, e lo usa la ricerca di
+            # Putignano Utile. Se manca, il telefono prova a leggerlo da sé (non per i menu a mano).
+            text = menu_photo_text(picture, shop)
             if text:
                 item["testo"] = text
     version = hashlib.sha1(json.dumps(public_results, sort_keys=True).encode()).hexdigest()[:10]
@@ -5696,7 +5821,7 @@ def summary_data(config: dict[str, Any]) -> dict[str, Any]:
             lines = [dish.get("nome", "") for section in item["sections"] for dish in section.get("piatti", [])]
         else:
             picture = ROOT / item["image"] if item.get("image") else None
-            text = ocr_lines(picture) if picture and picture.is_file() and shop.get("testo", {}).get("attivo", True) else ""
+            text = menu_photo_text(picture, shop)
             lines = clean_menu_text(text, shop, settings).splitlines()
         entry["piatti"] = summary_dishes(lines)
         ready.append(entry)
@@ -9233,6 +9358,8 @@ def main() -> None:
                         help="Crea un PDF con la scheda di ogni locale sul sito e la sua fonte come appare adesso "
                              "(pulsante \"Panorama\" del Monitor) e lo apre.")
     parser.add_argument("--ocr", metavar="IMMAGINE", help="Mostra il testo letto in una foto e l'eventuale chiusura.")
+    parser.add_argument("--leggi-ia", metavar="IMMAGINE",
+                        help="Legge il menu della foto con l'intelligenza artificiale sul PC (Ollama) e lo mostra.")
     parser.add_argument("--pianifica", action="store_true",
                         help="Crea o aggiorna l'attività \"Menu\" di Windows con gli orari di locali.json "
                              "(impostazioni > automatico: dalle, alle, ogni_minuti).")
@@ -9308,6 +9435,18 @@ def main() -> None:
         if not read_json(PHONE_CONFIG, {}).get("bark"):
             print(f"Manca {PHONE_CONFIG}: vedi LEGGIMI.txt > Notifica sul cellulare.")
         notify_phone("Prova: le notifiche del Menu funzionano")
+        return
+    if args.leggi_ia:
+        foto = Path(args.leggi_ia)
+        settings = ai_settings()
+        if not ai_available(settings):
+            print(f"Ollama non risponde su {settings['indirizzo']} o manca il modello {settings['modello']}.")
+            print("Installa Ollama da https://ollama.com e lancia Installa-lettore-IA.bat")
+            return
+        print(f"Leggo {foto} con {settings['modello']} (la prima volta può volerci qualche minuto)...")
+        text = ai_lines(foto, force=True)
+        print("----- testo letto -----")
+        print(text or "(nessun menu letto)")
         return
     if args.ocr:
         text = ocr_image(Path(args.ocr))

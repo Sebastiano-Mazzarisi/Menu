@@ -727,8 +727,29 @@ telefono, saluti). Per ogni locale si dice da dove partire e dove fermarsi:
 - "togli": pezzi di testo da togliere dalle righe, es. ["PRENOTA ORA"]
   (il pulsante disegnato nella foto dell'Eclettico); se ne vanno anche "&"
   ed "e" rimasti appesi in fondo alla riga;
-- "attivo": false = niente pulsante "Testo" per quel locale (menu scritti
-  a mano, che l'OCR non sa leggere) e la foto non viene letta.
+- "attivo": false = menu scritto A MANO (es. la lavagna di Fantasia): l'OCR di
+  Windows non viene usato e la foto si legge con la LETTURA IA sul PC (Ollama,
+  vedi sotto). Il pulsante "Testo" compare solo se la lettura IA è riuscita;
+- "lettore": "ia" = usa sempre la lettura IA anche se il menu non è a mano.
+
+LETTURA IA DEI MENU SCRITTI A MANO (dal 14/12/2026)
+Funzioni in Menu.py: menu_photo_text (sceglie il lettore), ai_lines (chiama Ollama),
+ai_available (Ollama acceso e con il modello?), ai_settings. Manuale: Manuale-Lettore-IA.txt.
+- Gira tutto sul PC con Ollama (https://ollama.com): niente account, niente costi, niente
+  internet. Modello predefinito qwen2.5vl:7b (circa 6 GB), scaricato da Installa-lettore-IA.bat.
+- Si usa per i locali con "testo": {"attivo": false} o {"lettore": "ia"} e, per tutti gli altri,
+  quando l'OCR di Windows legge meno di 8 parole vere (AI_MIN_WORDS).
+- Il testo letto va nel campo "testo" della pagina (pulsante "Testo", riassunto, ricerca di
+  Putignano Utile che legge DATA.results[].testo).
+- Ogni foto si legge una volta sola: risultato in dati/ocr.json con chiave "ia1:<modello>:<impronta>".
+  Gli errori (Ollama spento, tempo scaduto dopo 600 s) non si ricordano: si riprova al giro dopo.
+- Ollama assente o spento: nessun errore, tutto come prima (solo OCR di Windows).
+- Impostazioni facoltative in locali.json > impostazioni:
+    "lettura_ia": {"attiva": true, "modello": "qwen2.5vl:7b", "indirizzo": "http://localhost:11434"}
+  ("attiva": false la spegne del tutto).
+- Prova su una foto: python Menu.py --leggi-ia menu\fantasia.jpg  (rilegge anche se già in memoria).
+- Dopo aver attivato la lettura IA il riconoscimento di "foto con menu" (text_is_menu, chiusure,
+  date) resta con l'OCR di Windows: la lettura IA serve solo al TESTO del menu.
 Parole lette male, uguali per tutti i locali: in locali.json > impostazioni
     "correzioni_ocr": [["fimghi", "funghi"], ["DolcedelloChef", "Dolce dello chef"]]
 (coppie [letto male, giusto]; se ne aggiungono quante servono).
