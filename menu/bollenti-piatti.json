@@ -1,0 +1,86 @@
+{
+  "data": "2026-12-14",
+  "testo": "MENÙ DI LUNEDÌ\nPRIMI PIATTI\n●CANNELLONI ALLA CARNE 5,5\n●LASAGNA AL FORNO 5,0\n●MACCHERONI ALLA PARMIGIANA DI ZUCCHINE 5,0\n●PASTA E LENTICCHIE 4,5\n●RISOTTO AI FRUTTI DI MARE 6,0\nSECONDI PIATTI\n●POLLI AL GIRARROSTO\n●COTOLETTE DI POLLO\n●BRACIOLE  DI VITELLO AL SUGO\n●FETTINA CHIUSA DI POLLO CON PROSCIUTTO E GALBANINO IN CREMA DI PATATE E ERBA CIPOLLINA\n●MILLEFOGLIE DI VERDURE CON SPECK E MOZZARELLA\n●TRIANGOLO DI MERLUZZO CON IMPANATURA DI PATATE CON SALSA ROSA\n●CARCIOFI AL FORNO CON PATATE",
+  "sezioni": [
+    {
+      "titolo": "Menu del giorno",
+      "piatti": [
+        {
+          "nome": "MENÙ DI LUNEDÌ",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "PRIMI PIATTI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●CANNELLONI ALLA CARNE 5,5",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●LASAGNA AL FORNO 5,0",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●MACCHERONI ALLA PARMIGIANA DI ZUCCHINE 5,0",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●PASTA E LENTICCHIE 4,5",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●RISOTTO AI FRUTTI DI MARE 6,0",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "SECONDI PIATTI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●POLLI AL GIRARROSTO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●COTOLETTE DI POLLO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●BRACIOLE  DI VITELLO AL SUGO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●FETTINA CHIUSA DI POLLO CON PROSCIUTTO E GALBANINO IN CREMA DI PATATE E ERBA CIPOLLINA",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●MILLEFOGLIE DI VERDURE CON SPECK E MOZZARELLA",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●TRIANGOLO DI MERLUZZO CON IMPANATURA DI PATATE CON SALSA ROSA",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●CARCIOFI AL FORNO CON PATATE",
+          "prezzo": "",
+          "descrizione": ""
+        }
+      ]
+    }
+  ]
+}
