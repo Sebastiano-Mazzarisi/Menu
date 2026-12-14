@@ -9176,7 +9176,7 @@ def facebook_connect() -> None:
     if not pages:
         raise SystemExit("Nessuna Pagina trovata: nello Strumento di esplorazione scegli la Pagina "
                          "\"Menu rosticcerie\" e i permessi pages_show_list, pages_manage_posts, pages_read_engagement, "
-                         "pages_manage_engagement, read_insights, instagram_basic, instagram_content_publish.")
+                         "pages_manage_engagement, read_insights, business_management, instagram_basic, instagram_content_publish.")
     wanted = [page for page in pages if FACEBOOK_PAGE.lower() in (str(page.get("username", "")).lower(), page.get("id"))
               or page.get("name", "").lower() == "menu rosticcerie"]
     if not wanted:
@@ -9185,7 +9185,9 @@ def facebook_connect() -> None:
         raise SystemExit("\nATTENZIONE: il codice NON da' accesso alla Pagina \"Menu rosticcerie\".\n"
                          "Pagine autorizzate: " + ", ".join(p.get("name", "?") for p in pages) + "\n"
                          "Nulla e' stato salvato. Rigenera il codice e, nella finestra di Facebook, premi "
-                         "\"Modifica impostazioni\" / \"Modifica accesso\" e SPUNTA la Pagina \"Menu rosticcerie\".")
+                         "\"Modifica impostazioni\" / \"Modifica accesso\" e SPUNTA la Pagina \"Menu rosticcerie\".\n"
+                         "Se la Pagina non compare nell'elenco, aggiungi il permesso business_management "
+                         "(la Pagina sta in un portfolio aziendale).")
     page = wanted[0]
     DATA.mkdir(exist_ok=True)
     save_json(FACEBOOK_CONFIG, {"pagina_id": page["id"], "pagina_nome": page.get("name", ""),

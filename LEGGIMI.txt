@@ -2935,3 +2935,8 @@ facebook_connect si ferma con SystemExit, elenca le Pagine trovate e NON salva n
 Nota: cambiare la password di Facebook invalida il codice (errore 190): rifare Parte 2 e 3 di
 Facebook\Collegamento-Facebook.txt.
 Copia precedente: backup\Menu_2026-12-13_prima-del-controllo-pagina.py
+
+14/12/2026: la causa era che "Menu rosticcerie" (e "Joy Fit Putignano") stanno in un portfolio
+aziendale: me/accounts le restituisce solo se il codice ha anche il permesso business_management.
+Aggiunto business_management alla guida Facebook\Collegamento-Facebook.txt e ai messaggi di
+facebook_connect. Ricollegata la Pagina Menu rosticcerie (id 1314723505068190) il 14/12/2026.

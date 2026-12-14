@@ -35,9 +35,14 @@ PARTE 2 - Prendi il codice di accesso provvisorio
 8. A destra, "App Meta": scegli "Menu rosticcerie Pubblicazione".
 9. "Utente o Pagina": scegli "Ottieni token d'accesso utente".
 10. In "Autorizzazioni" aggiungi: pages_show_list, pages_manage_posts,
-    pages_read_engagement, pages_manage_engagement.
-11. Premi "Generate Access Token": nella finestra di Facebook scegli la Pagina
-    "Menu rosticcerie" e premi "Continua" / "Salva".
+    pages_read_engagement, pages_manage_engagement, read_insights e business_management
+    (business_management SERVE: la Pagina "Menu rosticcerie" sta in un portfolio aziendale e
+    senza quel permesso non compare - 14/12/2026).
+11. Premi "Generate Access Token": nella finestra di Facebook premi "Modifica impostazioni",
+    SPUNTA la Pagina "Menu rosticcerie" (e il portfolio aziendale, se chiesto) e premi "Continua" / "Salva".
+    Poi "i" accanto al codice > "Apri nello strumento di gestione token d'accesso" >
+    "Estendi token d'accesso" (chiede la password) e copia il NUOVO codice: con questo
+    Collega-Facebook.bat chiede solo il codice.
 12. Copia il lungo codice che compare nel campo "Token d'accesso".
 
 ------------------------------------------------------------------
