@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-14",
+  "data": "2026-12-15",
   "fonte": "https://www.paneeco.it/menu",
   "sezioni": [
     {
@@ -7,6 +7,11 @@
       "piatti": [
         {
           "nome": "Zucchina al forno",
+          "prezzo": "€5.50",
+          "descrizione": ""
+        },
+        {
+          "nome": "Bietole al vapore",
           "prezzo": "€5.50",
           "descrizione": ""
         },
@@ -36,6 +41,11 @@
           "descrizione": ""
         },
         {
+          "nome": "Orzo con melanzane, zucchine, peperoni e bresaola",
+          "prezzo": "€5.50",
+          "descrizione": ""
+        },
+        {
           "nome": "Insalata di pollo con prosciutto cotto, insalata e insalatina in aceto",
           "prezzo": "€5.50",
           "descrizione": ""
@@ -56,12 +66,12 @@
       "titolo": "Primi Piatti del giorno",
       "piatti": [
         {
-          "nome": "Tagliatella paglia e fieno alla boscaiola",
-          "prezzo": "€7.00",
-          "descrizione": "Con macinato di carne, pancetta, funghi misti, prosciutto cotto, salsa di pomodoro e besciamella"
+          "nome": "Spaghetti alla carbonara",
+          "prezzo": "€6.50",
+          "descrizione": ""
         },
         {
-          "nome": "Fricielli colorati con zucca e speck",
+          "nome": "Risotto con vellutata di zucca e tocchetti di primo sale",
           "prezzo": "€8.00",
           "descrizione": ""
         },
@@ -71,12 +81,12 @@
           "descrizione": ""
         },
         {
-          "nome": "Risotto con gamberetti e pesto di rucola",
+          "nome": "Cavatellucci al grano arso con ragù di baccalà e pomodoro",
           "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Zuppa di ceci",
+          "nome": "Zuppa di lenticchie",
           "prezzo": "€6.00",
           "descrizione": "Con o senza pasta"
         }
@@ -86,19 +96,14 @@
       "titolo": "Secondi piatti del giorno",
       "piatti": [
         {
-          "nome": "Scaloppe di lonza con funghi misti",
-          "prezzo": "€7.50",
-          "descrizione": "2 pezzi"
-        },
-        {
-          "nome": "Filetto di merluzzo con pomodorini, capperi, olive e pan gratatto",
+          "nome": "Pesce spada gratinato con battuto di olive e capperi",
           "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Fusi di pollo al forno con piselli",
+          "nome": "Bocconcini di petto di pollo con zucchine e carote",
           "prezzo": "€7.50",
-          "descrizione": "2 pezzi"
+          "descrizione": ""
         },
         {
           "nome": "Baccalà fritto",

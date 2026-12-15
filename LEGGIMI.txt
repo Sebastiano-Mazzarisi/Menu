@@ -747,7 +747,19 @@ ai_available (Ollama acceso e con il modello?), ai_settings. Manuale: Manuale-Le
 - Impostazioni facoltative in locali.json > impostazioni:
     "lettura_ia": {"attiva": true, "modello": "qwen2.5vl:7b", "indirizzo": "http://localhost:11434"}
   ("attiva": false la spegne del tutto).
-- Prova su una foto: python Menu.py --leggi-ia menu\fantasia.jpg  (rilegge anche se già in memoria).
+- CORREZIONE del testo letto (dal 14/12/2026, funzione ai_correct): un secondo passaggio solo
+  testo con lo stesso modello elenca le parole lette male nella forma "SBAGLIATA => GIUSTA"
+  (es. "ALEORNO => AL FORNO") e il programma le sostituisce a parola intera. Una coppia si usa solo
+  se la parola sbagliata c'è nel testo, se la correzione è fatta solo di lettere (mai prezzi o
+  numeri) e se somiglia alla parola letta (somiglianza >= 0,6, AI_FIX_MIN_RATIO).
+  Memoria in dati/ocr.json con chiave "corr4:<modello>:<impronta del testo>"; l'ultima correzione
+  (risposta del modello e scelte) è in dati/correzione-ia-ultima.txt. Si spegne con
+  "lettura_ia": {"correggi": false}. Dopo, valgono comunque le "correzioni_ocr" di locali.json.
+  (Prima prova scartata: chiedere al modello di riscrivere tutto il menu corretto non funziona,
+  lo rimanda identico.)
+- Prova su una foto: python Menu.py --leggi-ia menu\fantasia.jpg  (mostra testo letto, testo
+  corretto e righe cambiate; aggiungere --rileggi per rileggere la foto anche se già in memoria).
+  Oppure doppio clic su Prova-correzione-IA.bat.
 - Dopo aver attivato la lettura IA il riconoscimento di "foto con menu" (text_is_menu, chiusure,
   date) resta con l'OCR di Windows: la lettura IA serve solo al TESTO del menu.
 Parole lette male, uguali per tutti i locali: in locali.json > impostazioni

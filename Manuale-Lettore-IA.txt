@@ -27,12 +27,27 @@ Non devi fare niente: a ogni giro Menu.py legge con l'IA
 Ogni foto si legge una volta sola (la prima volta può volerci un minuto), poi il testo resta
 in memoria in dati\ocr.json.
 
+CORREZIONE DELLE PAROLE LETTE MALE
+Nelle scritte a mano qualche parola esce storpiata (es. "PATATE ALEORNO"). Subito dopo la lettura,
+l'IA rilegge il testo e indica le parole lette male con la correzione ("ALEORNO => AL FORNO");
+il programma le sostituisce. Per sicurezza una correzione viene usata solo se:
+- la parola sbagliata c'è davvero nel testo;
+- la correzione è fatta solo di lettere: prezzi e numeri non vengono mai toccati;
+- la correzione somiglia alla parola letta (non può diventare un altro piatto).
+Anche la correzione si fa una volta sola per ogni foto (meno di un minuto).
+Per vedere cosa ha proposto l'IA e cosa è stato accettato: dati\correzione-ia-ultima.txt
+
 PROVA A MANO SU UNA FOTO
-   python Menu.py --leggi-ia menu\fantasia.jpg
+   doppio clic su Prova-correzione-IA.bat  (prova sulla foto di Fantasia)
+oppure
+   python Menu.py --leggi-ia menu\fantasia.jpg            (usa il testo già letto)
+   python Menu.py --leggi-ia menu\fantasia.jpg --rileggi  (rilegge anche la foto)
+Mostra il testo letto, quello corretto e l'elenco delle righe cambiate.
 
 IMPOSTAZIONI (facoltative, in locali.json > impostazioni)
-   "lettura_ia": {"attiva": true, "modello": "qwen2.5vl:7b", "indirizzo": "http://localhost:11434"}
+   "lettura_ia": {"attiva": true, "correggi": true, "modello": "qwen2.5vl:7b", "indirizzo": "http://localhost:11434"}
 - "attiva": false spegne la lettura IA;
+- "correggi": false spegne solo la correzione delle parole lette male;
 - "modello": un altro modello di Ollama che legge le immagini (va scaricato con "ollama pull <nome>");
 - per fare usare l'IA a un locale che non scrive a mano: nel locale  "testo": {"lettore": "ia"}.
 

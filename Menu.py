@@ -1344,6 +1344,33 @@ def ai_available(settings: dict[str, Any]) -> bool:
     return ok
 
 
+def ollama_chat(settings: dict[str, Any], prompt: str, images: list[str] | None = None) -> str:
+    """Una domanda al modello di Ollama sul PC (con eventuali foto in base64): la risposta in testo."""
+    message: dict[str, Any] = {"role": "user", "content": prompt}
+    if images:
+        message["images"] = images
+    body = {"model": settings["modello"], "stream": False, "keep_alive": "2m",
+            "options": {"temperature": 0, "num_ctx": 8192}, "messages": [message]}
+    request = urllib.request.Request(settings["indirizzo"].rstrip("/") + "/api/chat",
+                                     data=json.dumps(body).encode("utf-8"),
+                                     headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=AI_TIMEOUT) as answer:
+        return str(json.loads(answer.read().decode("utf-8")).get("message", {}).get("content", ""))
+
+
+def clean_ai_reply(reply: str) -> str:
+    """Pulizia della risposta del modello: niente simboli di formattazione, niente righe vuote ripetute."""
+    kept: list[str] = []
+    for line in str(reply).splitlines():
+        if line.strip().startswith("```"):
+            continue
+        line = re.sub(r"^[\s>#*•·\-–]+", "", line).replace("**", "").replace("__", "")
+        line = " ".join(line.split()).strip("` ")
+        if line or (kept and kept[-1]):
+            kept.append(line)
+    return "\n".join(kept).strip()
+
+
 def ai_lines(path: Path, force: bool = False) -> str:
     """Testo del menu letto dalla foto con il modello di Ollama, RIGA PER RIGA. "" se non si può."""
     settings = ai_settings()
@@ -1367,27 +1394,13 @@ def ai_lines(path: Path, force: bool = False) -> str:
             data = buffer.getvalue()
     except Exception:
         data = path.read_bytes()
-    body = {"model": settings["modello"], "stream": False, "keep_alive": "2m",
-            "options": {"temperature": 0, "num_ctx": 8192},
-            "messages": [{"role": "user", "content": AI_PROMPT, "images": [base64.b64encode(data).decode("ascii")]}]}
     started = time.time()
     try:
-        request = urllib.request.Request(settings["indirizzo"].rstrip("/") + "/api/chat",
-                                         data=json.dumps(body).encode("utf-8"),
-                                         headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(request, timeout=AI_TIMEOUT) as answer:
-            reply = json.loads(answer.read().decode("utf-8")).get("message", {}).get("content", "")
+        reply = ollama_chat(settings, AI_PROMPT, [base64.b64encode(data).decode("ascii")])
     except Exception as exc:
         print(f"  Lettura IA non riuscita ({path.name}): {exc}")
         return ""
-    # pulizia: niente simboli di formattazione, niente righe vuote ripetute
-    kept: list[str] = []
-    for line in str(reply).splitlines():
-        line = re.sub(r"^[\s>#*•·\-–]+", "", line).replace("**", "").replace("__", "")
-        line = " ".join(line.split()).strip("` ")
-        if line or (kept and kept[-1]):
-            kept.append(line)
-    text = "\n".join(kept).strip()
+    text = clean_ai_reply(reply)
     if text.upper().strip(" .") == AI_NONE or AI_NONE in text.upper() and len(text) < 40:
         text = ""
     print(f"  Lettura IA di {path.name}: {len(text.splitlines())} righe in {time.time() - started:.0f} s")
@@ -1395,6 +1408,113 @@ def ai_lines(path: Path, force: bool = False) -> str:
     cache[key] = text
     save_json(OCR_CACHE, dict(list(cache.items())[-200:]))
     return text
+
+
+# ---------------------------------------------------------------------------------------------
+# CORREZIONE DEL TESTO LETTO (secondo passaggio, solo testo, stesso modello di Ollama)
+# Nelle foto scritte a mano qualche parola esce storpiata ("PATATE ALEORNO" invece di "PATATE AL
+# FORNO", "SPINACI NOI" invece di "SPINACI NOCI"). Il modello elenca le parole lette male nella
+# forma "SBAGLIATA => GIUSTA" e il programma le sostituisce, solo se la correzione è fatta di
+# lettere (mai prezzi o numeri) e somiglia alla parola letta. Il risultato è ricordato in
+# dati/ocr.json ("corr4:<modello>:<impronta del testo>"); l'ultima correzione, con la risposta del
+# modello e le scelte fatte, è in dati/correzione-ia-ultima.txt.
+# Dopo questa correzione si applicano comunque le "correzioni_ocr" fisse di locali.json.
+# ---------------------------------------------------------------------------------------------
+AI_FIX_MIN_RATIO = 0.6
+AI_FIX_LOG = DATA / "correzione-ia-ultima.txt"  # ultima correzione: risposta del modello e scelte riga per riga
+AI_FIX_PROMPT = (
+    "Qui sotto c'è il menu del giorno di una rosticceria italiana, letto da una foto scritta a "
+    "mano. Alcune parole sono state lette male e NON sono parole italiane vere. Trova queste "
+    "parole e scrivi per ognuna la parola (o le parole) di cucina italiana giusta, nel formato:\n"
+    "SBAGLIATA => GIUSTA\n"
+    "una per riga. Esempi di correzioni: LASAGNA ALEORNO => LASAGNA AL FORNO, POLPETE => POLPETTE, "
+    "CARCOFI => CARCIOFI, MAR => MARE, NOI => NOCI. Considera il piatto intero per capire la "
+    "parola giusta. Non correggere le parole già giuste e non cambiare i numeri. Se non c'è niente "
+    "da correggere scrivi soltanto: NIENTE\n\nMENU:\n")
+
+
+def _digits(text: str) -> list[str]:
+    return re.findall(r"\d+(?:[.,]\d+)?", text or "")
+
+
+def ai_correct(text: str, force: bool = False) -> str:
+    """Testo letto dall'IA con le parole storpiate corrette (vedi sopra). Se non si può, il testo com'è.
+    Il modello indica solo le coppie "SBAGLIATA => GIUSTA"; la sostituzione la fa il programma,
+    parola intera per parola intera, e una coppia si usa solo se:
+      - la parola sbagliata c'è davvero nel testo ed è fatta solo di lettere;
+      - la correzione è fatta solo di lettere, spazi, apostrofi (nessun numero o prezzo);
+      - la correzione somiglia alla parola letta (somiglianza >= AI_FIX_MIN_RATIO): non può
+        diventare un altro piatto."""
+    import difflib
+    import hashlib
+    if not text or not text.strip():
+        return text
+    settings = ai_settings()
+    if not settings.get("attiva", True) or settings.get("correggi", True) is False:
+        return text
+    key = "corr4:" + settings["modello"] + ":" + hashlib.sha256(text.encode("utf-8")).hexdigest()
+    cache = read_json(OCR_CACHE, {})
+    if key in cache and not force:
+        return cache[key]
+    if not ai_available(settings):
+        return text
+    started = time.time()
+    try:
+        reply = clean_ai_reply(ollama_chat(settings, AI_FIX_PROMPT + text))
+    except Exception as exc:
+        print(f"  Correzione IA non riuscita: {exc}")
+        return text
+    letters = r"A-Za-zÀ-ÿ"
+    result = text
+    notes: list[str] = []
+    changed = 0
+    for row in reply.splitlines():
+        parts = re.split(r"\s*(?:=>|->|→)\s*", row.strip(), maxsplit=1)
+        if len(parts) != 2:
+            continue
+        # via i commenti tra parentesi del modello, es. "(già corretto)", "(corretto)"
+        right_side = re.sub(r"\((?:[^)]*corrett[^)]*)\)", " ", parts[1], flags=re.IGNORECASE)
+        # si confronta parola per parola ("PATATE ALEORNO/INSALATA => PATATE AL FORNO/INSALATA")
+        # e si tiene solo il pezzo che cambia ("ALEORNO" -> "AL FORNO")
+        w_words = re.findall(rf"[{letters}']+", parts[0])
+        r_words = re.findall(rf"[{letters}']+", right_side)
+        if re.search(r"\d", right_side) and _digits(parts[0]) != _digits(right_side):
+            notes.append(f"SCARTATA (numeri cambiati) {row.strip()!r}")
+            continue
+        while w_words and r_words and w_words[0].upper() == r_words[0].upper():
+            w_words, r_words = w_words[1:], r_words[1:]
+        while w_words and r_words and w_words[-1].upper() == r_words[-1].upper():
+            w_words, r_words = w_words[:-1], r_words[:-1]
+        if not w_words or not r_words:
+            continue  # niente da cambiare, oppure il modello toglierebbe parole: non si fa
+        wrong, right = " ".join(w_words), " ".join(r_words)
+        ratio = difflib.SequenceMatcher(None, wrong.upper(), right.upper()).ratio()
+        if ratio < AI_FIX_MIN_RATIO and not (len(wrong) <= 4 and right.upper().startswith(wrong.upper()[:2])):
+            notes.append(f"SCARTATA (troppo diversa, {ratio:.2f}) {wrong!r} -> {right!r}")
+            continue
+        pattern = re.compile(rf"(?<![{letters}])" + r"\W+".join(re.escape(w) for w in w_words)
+                             + rf"(?![{letters}])", re.IGNORECASE)
+        if not pattern.search(result):
+            notes.append(f"SCARTATA (non è nel testo) {wrong!r} -> {right!r}")
+            continue
+
+        def keep_case(found: re.Match, right: str = right) -> str:
+            word = found.group(0)
+            return right.upper() if word.upper() == word else right.lower() if word.lower() == word else right
+        result = pattern.sub(keep_case, result)
+        notes.append(f"CORRETTA {wrong!r} -> {right!r}")
+        changed += 1
+    try:
+        AI_FIX_LOG.write_text(f"{datetime.now():%Y-%m-%d %H:%M:%S}  modello {settings['modello']}\n\n"
+                              f"=== RISPOSTA DEL MODELLO ===\n{reply}\n\n=== SCELTE ===\n"
+                              + ("\n".join(notes) or "nessuna correzione proposta") + "\n", encoding="utf-8")
+    except Exception:
+        pass
+    print(f"  Correzione IA: {changed} parole corrette in {time.time() - started:.0f} s")
+    cache = read_json(OCR_CACHE, {})
+    cache[key] = result
+    save_json(OCR_CACHE, dict(list(cache.items())[-200:]))
+    return result
 
 
 def real_words(text: str) -> int:
@@ -1413,7 +1533,7 @@ def menu_photo_text(path: Path | None, shop: dict[str, Any]) -> str:
     if a_mano or real_words(text) < AI_MIN_WORDS:
         letto = ai_lines(path)
         if real_words(letto) > real_words(text):
-            return letto
+            return ai_correct(letto)
     return text
 
 
@@ -9359,7 +9479,9 @@ def main() -> None:
                              "(pulsante \"Panorama\" del Monitor) e lo apre.")
     parser.add_argument("--ocr", metavar="IMMAGINE", help="Mostra il testo letto in una foto e l'eventuale chiusura.")
     parser.add_argument("--leggi-ia", metavar="IMMAGINE",
-                        help="Legge il menu della foto con l'intelligenza artificiale sul PC (Ollama) e lo mostra.")
+                        help="Legge il menu della foto con l'intelligenza artificiale sul PC (Ollama), lo corregge e lo mostra.")
+    parser.add_argument("--rileggi", dest="leggi_ia_rileggi", action="store_true",
+                        help="Con --leggi-ia: rilegge la foto anche se il testo è già in memoria.")
     parser.add_argument("--pianifica", action="store_true",
                         help="Crea o aggiorna l'attività \"Menu\" di Windows con gli orari di locali.json "
                              "(impostazioni > automatico: dalle, alle, ogni_minuti).")
@@ -9444,9 +9566,20 @@ def main() -> None:
             print("Installa Ollama da https://ollama.com e lancia Installa-lettore-IA.bat")
             return
         print(f"Leggo {foto} con {settings['modello']} (la prima volta può volerci qualche minuto)...")
-        text = ai_lines(foto, force=True)
+        text = ai_lines(foto, force=args.leggi_ia_rileggi)
         print("----- testo letto -----")
         print(text or "(nessun menu letto)")
+        if text:
+            print("\nCorreggo le parole lette male...")
+            fixed = ai_correct(text, force=True)
+            print("----- testo corretto -----")
+            print(fixed)
+            print("----- righe cambiate -----")
+            changes = [(a, b) for a, b in zip(text.splitlines(), fixed.splitlines()) if a != b]
+            for a, b in changes:
+                print(f"  {a}  ->  {b}")
+            if not changes:
+                print("  nessuna")
         return
     if args.ocr:
         text = ocr_image(Path(args.ocr))
