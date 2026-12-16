@@ -34,6 +34,13 @@ il programma le sostituisce. Per sicurezza una correzione viene usata solo se:
 - la parola sbagliata c'è davvero nel testo;
 - la correzione è fatta solo di lettere: prezzi e numeri non vengono mai toccati;
 - la correzione somiglia alla parola letta (non può diventare un altro piatto).
+- la parola letta NON è già una parola vera di cucina: una parola giusta non si cambia mai.
+  (16/12/2026: l'IA aveva cambiato "FAVE E CICORIE" in "FAGIOLI E CICORIE".)
+  Le parole vere sono: un elenco interno di parole di cucina (fave, cicorie, purè, trippa, ...),
+  le parole giuste di "correzioni_ocr" e quelle che ricorrono nei menu stampati già letti.
+  Per aggiungerne altre: locali.json > impostazioni > "parole_vere": ["tiella", "seppie"].
+  Nel file dati\correzione-ia-ultima.txt queste proposte compaiono come
+  "SCARTATA (è già una parola vera)".
 Anche la correzione si fa una volta sola per ogni foto (meno di un minuto).
 Per vedere cosa ha proposto l'IA e cosa è stato accettato: dati\correzione-ia-ultima.txt
 

@@ -1416,11 +1416,68 @@ def ai_lines(path: Path, force: bool = False) -> str:
 # FORNO", "SPINACI NOI" invece di "SPINACI NOCI"). Il modello elenca le parole lette male nella
 # forma "SBAGLIATA => GIUSTA" e il programma le sostituisce, solo se la correzione è fatta di
 # lettere (mai prezzi o numeri) e somiglia alla parola letta. Il risultato è ricordato in
-# dati/ocr.json ("corr4:<modello>:<impronta del testo>"); l'ultima correzione, con la risposta del
+# dati/ocr.json ("corr5:<modello>:<impronta del testo>"); l'ultima correzione, con la risposta del
 # modello e le scelte fatte, è in dati/correzione-ia-ultima.txt.
 # Dopo questa correzione si applicano comunque le "correzioni_ocr" fisse di locali.json.
 # ---------------------------------------------------------------------------------------------
 AI_FIX_MIN_RATIO = 0.6
+# Parole vere di cucina: se il modello propone di "correggere" una di queste, la proposta si scarta
+# (es. 16/12/2026 "FAVE E CICORIE" era diventato "FAGIOLI E CICORIE"). Si aggiungono da sole anche
+# le parole giuste di "correzioni_ocr" (locali.json) e quelle dei menu scritti a macchina già letti
+# (dati/ocr.json, solo OCR di Windows) che compaiono in almeno due menu diversi. Per aggiungerne altre a mano:
+# locali.json > impostazioni > "parole_vere": ["seppie", "tiella", ...].
+PAROLE_VERE_BASE = """
+a ad al alla alle allo agli ai all con di da del della delle dello dei degli e ed in il la le lo gli i
+o per su sul sulla sui tra fra un una uno senza misto mista misti miste ripieno ripiena ripieni ripiene
+primi primo piatti piatto secondi secondo contorni contorno antipasti antipasto dolci dolce menu giorno
+fritto fritta fritti fritte forno griglia grigliato grigliata grigliati grigliate brace arrosto arrosti
+lesso lessi lesse vapore umido sugo ragu ragù salsa crema vellutata zuppa minestra minestrone brodo
+pasta pastasciutta orecchiette cavatelli strascinati troccoli lasagna lasagne cannelloni timballo
+tagliatelle fettuccine spaghetti linguine penne rigatoni mezzi paccheri farfalle fusilli trofie trofiette
+gnocchi ravioli tortellini risotto riso venere orzo farro cous couscous polenta parmigiana parmigiane
+fave cicorie cicoria fagioli ceci lenticchie piselli cime rape broccoli cavolo cavolfiore cavoli verza
+patate patata purè pure zucca zucchine zucchina melanzane melanzana peperoni peperone pomodoro pomodori
+pomodorino pomodorini cipolla cipolle cipollotti carciofi carciofo funghi fungo asparagi spinaci bietole
+insalata rucola radicchio lattuga finocchi sedano carote carota olive olio capperi acciughe alici aglio
+basilico prezzemolo menta rosmarino origano peperoncino pesto noci mandorle pistacchi pinoli uvetta
+carne manzo vitello maiale agnello capretto coniglio pollo tacchino salsiccia salsicce polpette polpetta
+polpettone bombette braciole bracioline involtini spezzatino stracotto stufato trippa fegato bistecca
+cotoletta cotolette scaloppine arrosto straccetti filetto lonza capocollo pancetta prosciutto cotto
+crudo speck salame mortadella wurstel hamburger
+pesce pesci baccalà merluzzo orata spigola branzino salmone tonno pesce spada seppie seppia calamari
+calamaro polpo cozze vongole gamberi gamberetti scampi mare frutti frittura alla
+formaggio formaggi mozzarella mozzarelle burrata ricotta pecorino parmigiano caciocavallo scamorza
+provola stracciatella gorgonzola caprino emmental uova uovo frittata frittatine
+focaccia focacce panzerotti panzerotto calzone calzoni pizza pizze rustico rustici sformato tortino
+torta crostata tiramisù tiramisu cartellate sgagliozze popizze pettole pane bruschetta crostini
+farinella agrodolce cacciatora pizzaiola paesana nonna casereccio casereccia mediterranea
+""".split()
+
+
+def _parole_vere() -> set[str]:
+    """Insieme delle parole vere (maiuscole) che la correzione IA non deve mai cambiare."""
+    parole = {w.upper() for w in PAROLE_VERE_BASE}
+    try:
+        settings = read_json(CONFIG, {}).get("impostazioni", {}) or {}
+        parole |= {str(w).upper() for w in settings.get("parole_vere", []) if w}
+        for pair in settings.get("correzioni_ocr", []) or []:
+            if isinstance(pair, (list, tuple)) and len(pair) == 2 and pair[1]:
+                parole |= {w.upper() for w in re.findall(r"[A-Za-zÀ-ÿ']+", str(pair[1]))}
+    except Exception:
+        pass
+    try:  # parole dei menu già letti che ricorrono in almeno due menu diversi
+        conta: dict[str, int] = {}
+        for chiave, testo in (read_json(OCR_CACHE, {}) or {}).items():
+            # solo i menu letti dall'OCR di Windows (stampati): le letture IA delle foto scritte a mano
+            # ("ia…") e le correzioni ("corr…") possono contenere proprio le parole storpiate
+            if not isinstance(testo, str) or not str(chiave).startswith("v"):
+                continue
+            for w in {w.upper() for w in re.findall(r"[A-Za-zÀ-ÿ]{4,}", testo)}:
+                conta[w] = conta.get(w, 0) + 1
+        parole |= {w for w, n in conta.items() if n >= 2}
+    except Exception:
+        pass
+    return parole
 AI_FIX_LOG = DATA / "correzione-ia-ultima.txt"  # ultima correzione: risposta del modello e scelte riga per riga
 AI_FIX_PROMPT = (
     "Qui sotto c'è il menu del giorno di una rosticceria italiana, letto da una foto scritta a "
@@ -1452,7 +1509,7 @@ def ai_correct(text: str, force: bool = False) -> str:
     settings = ai_settings()
     if not settings.get("attiva", True) or settings.get("correggi", True) is False:
         return text
-    key = "corr4:" + settings["modello"] + ":" + hashlib.sha256(text.encode("utf-8")).hexdigest()
+    key = "corr5:" + settings["modello"] + ":" + hashlib.sha256(text.encode("utf-8")).hexdigest()
     cache = read_json(OCR_CACHE, {})
     if key in cache and not force:
         return cache[key]
@@ -1465,6 +1522,7 @@ def ai_correct(text: str, force: bool = False) -> str:
         print(f"  Correzione IA non riuscita: {exc}")
         return text
     letters = r"A-Za-zÀ-ÿ"
+    vere = _parole_vere()
     result = text
     notes: list[str] = []
     changed = 0
@@ -1488,6 +1546,11 @@ def ai_correct(text: str, force: bool = False) -> str:
         if not w_words or not r_words:
             continue  # niente da cambiare, oppure il modello toglierebbe parole: non si fa
         wrong, right = " ".join(w_words), " ".join(r_words)
+        # una parola già vera non si tocca (es. "FAVE" non deve diventare "FAGIOLI"); si corregge
+        # solo se almeno una delle parole lette non è una parola conosciuta
+        if all(w.upper() in vere for w in w_words):
+            notes.append(f"SCARTATA (è già una parola vera) {wrong!r} -> {right!r}")
+            continue
         ratio = difflib.SequenceMatcher(None, wrong.upper(), right.upper()).ratio()
         if ratio < AI_FIX_MIN_RATIO and not (len(wrong) <= 4 and right.upper().startswith(wrong.upper()[:2])):
             notes.append(f"SCARTATA (troppo diversa, {ratio:.2f}) {wrong!r} -> {right!r}")
