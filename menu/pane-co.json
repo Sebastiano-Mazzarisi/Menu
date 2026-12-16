@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-15",
+  "data": "2026-12-16",
   "fonte": "https://www.paneeco.it/menu",
   "sezioni": [
     {
@@ -31,14 +31,9 @@
           "descrizione": ""
         },
         {
-          "nome": "Farro con caponata di verdure",
+          "nome": "Orzo con caponata di verdure",
           "prezzo": "€5.50",
-          "descrizione": "Melanzane, zucchina, carote e peperoni."
-        },
-        {
-          "nome": "Cous cous con melanzane, zucchine, peperoni e pollo",
-          "prezzo": "€5.50",
-          "descrizione": ""
+          "descrizione": "Melanzane, carote, zucchina e peperoni"
         },
         {
           "nome": "Orzo con melanzane, zucchine, peperoni e bresaola",
@@ -66,27 +61,27 @@
       "titolo": "Primi Piatti del giorno",
       "piatti": [
         {
-          "nome": "Spaghetti alla carbonara",
+          "nome": "Pasta e patate con provola alla napoletana",
           "prezzo": "€6.50",
           "descrizione": ""
         },
         {
-          "nome": "Risotto con vellutata di zucca e tocchetti di primo sale",
-          "prezzo": "€8.00",
+          "nome": "Risotto con asparagi e zafferano",
+          "prezzo": "€7.50",
           "descrizione": ""
         },
         {
-          "nome": "Orecchiette e cime di rapa con pane profumato, acciughe e aglio",
+          "nome": "Gnocchi di patate con pesto di rucola e gamberetti",
           "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Cavatellucci al grano arso con ragù di baccalà e pomodoro",
-          "prezzo": "€8.50",
+          "nome": "Capunti al vino primitivo con salsiccia e cime di rapa",
+          "prezzo": "€9.00",
           "descrizione": ""
         },
         {
-          "nome": "Zuppa di lenticchie",
+          "nome": "Zuppa di ceci",
           "prezzo": "€6.00",
           "descrizione": "Con o senza pasta"
         }
@@ -96,14 +91,19 @@
       "titolo": "Secondi piatti del giorno",
       "piatti": [
         {
-          "nome": "Pesce spada gratinato con battuto di olive e capperi",
+          "nome": "Filetto di merluzzo gratinato con zucchina",
           "prezzo": "€8.50",
-          "descrizione": ""
+          "descrizione": "Con pan grattato e formaggio."
         },
         {
-          "nome": "Bocconcini di petto di pollo con zucchine e carote",
+          "nome": "Bombette di capocollo con funghi misti",
           "prezzo": "€7.50",
-          "descrizione": ""
+          "descrizione": "5 pezzi"
+        },
+        {
+          "nome": "Bocconcini di pollo all'ortolana",
+          "prezzo": "€7.50",
+          "descrizione": "Zucchine, carote e sedano"
         },
         {
           "nome": "Baccalà fritto",
