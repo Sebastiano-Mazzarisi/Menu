@@ -43,6 +43,10 @@ NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 BG, FG, MUTED = "#0b1220", "#e2e8f0", "#94a3b8"
 GREEN, ORANGE, RED, BLUE = "#22c55e", "#f97316", "#ef4444", "#60a5fa"
 YELLOW = "#ffe600"  # pallina del locale in controllo (lampeggia)
+PU_GIALLO = "#facc15"  # pulsanti di Putignano Utile
+PU_CARTELLA = Path(r"C:\Dropbox\Prog\Servizi")  # cartella di Putignano Utile (.Pubblica.bat)
+PU_URL = "https://sebastiano-mazzarisi.github.io/putignano-utile/"  # Putignano Utile online
+PU_SIMULATORE = PU_CARTELLA / "Simulatore-cellulari.html"  # simulazione di iPhone, Android e PC
 
 
 # Script PowerShell del pulsante "Sito": cerca con UI Automation di Windows (nessuna installazione)
@@ -496,6 +500,18 @@ class Monitor(tk.Tk):
                 # il pulsante che cambia scritta ("Pianifica" / "Disabilita"); prima era "l'ultimo
                 # pulsante creato" e con Panorama la scritta finiva sul pulsante sbagliato
                 self.toggle_button = button
+        # riga in fondo: tre pulsanti gialli per Putignano Utile (cartella C:\Dropbox\Prog\Servizi),
+        # larghi un terzo di riga ciascuno
+        pu_row = tk.Frame(buttons, bg=BG)
+        pu_row.grid(row=4, column=0, columnspan=3, sticky="we", pady=(4, 0))
+        pu_row.columnconfigure((0, 1, 2), weight=1, uniform="pu")
+        for column, (text, action) in enumerate((("Pubblica-PU", self.publish_pu), ("PU", self.open_pu),
+                                                  ("iPhone", self.open_simulator))):
+            button = tk.Button(pu_row, text=text, command=action, font=("Segoe UI", 9, "bold"), bg=PU_GIALLO,
+                               fg="#111827", activebackground="#fde047", activeforeground="#111827",
+                               relief="flat", cursor="hand2")
+            button.grid(row=0, column=column, padx=3, pady=3, sticky="we")
+            Tooltip(button, self.button_help(action))
         self.message, self.message_until = "", datetime.min
         self.querying = False
 
@@ -818,6 +834,11 @@ class Monitor(tk.Tk):
                                    "testo del riassunto (chiede conferma). Quello automatico parte da solo la mattina: "
                                    "appena ci sono tutti i menu, o alle 11:30 con quelli presenti.",
             self.open_facebook: "Apre nel browser la pagina Facebook \"Menu rosticcerie\" (post del giorno, riassunto delle 11:30).",
+            self.publish_pu: "Lancia .Pubblica.bat di Putignano Utile (cartella Servizi): aggiorna i dati e pubblica "
+                             "il sito su GitHub. La finestra si chiude da sola alla fine.",
+            self.open_pu: "Apre Putignano Utile nel browser, come è online adesso.",
+            self.open_simulator: "Apre il Simulatore cellulari (Simulatore-cellulari.html nella cartella Servizi): "
+                                 "Putignano Utile su iPhone, Android e schermo del PC, affiancati.",
             self.publish: "Rifà la pagina con i menu già scaricati e la pubblica subito online, "
                           "senza ricontrollare Facebook, Instagram e i siti.",
         }
@@ -1014,6 +1035,42 @@ class Monitor(tk.Tk):
             os.startfile(str(copy))
         except Exception as exc:
             self.say(f"menu.pdf non aperto: {exc}")
+
+    def publish_pu(self) -> None:
+        """Pubblica-PU: lancia .Pubblica.bat di Putignano Utile nella sua cartella, in una finestra propria
+        che si chiude da sola a fine pubblicazione (se ne è già in corso un'altra, il .bat aspetta)."""
+        bat = PU_CARTELLA / ".Pubblica.bat"
+        if not bat.is_file():
+            self.say(f"Non trovo {bat}")
+            return
+        try:
+            subprocess.Popen(f'cmd /c "title Putignano Utile - pubblicazione & call ".Pubblica.bat""',
+                             cwd=PU_CARTELLA, creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
+            self.say("Putignano Utile: pubblicazione avviata")
+            self.minimize_soon()
+        except Exception as exc:
+            self.say(f"Pubblicazione di Putignano Utile non avviata: {exc}")
+
+    def open_pu(self) -> None:
+        """PU: apre Putignano Utile (il sito online) nel browser predefinito."""
+        webbrowser.open(PU_URL)
+        self.minimize_soon()
+
+    def minimize_soon(self) -> None:
+        """Dopo un pulsante giallo (Putignano Utile) il Monitor si riduce a icona sulla barra delle
+        applicazioni, così non resta davanti a ciò che si è appena aperto; un clic sull'icona lo riapre."""
+        self.after(300, self.iconify)
+
+    def open_simulator(self) -> None:
+        """iPhone: apre Simulatore-cellulari.html (cartella Servizi) con il browser predefinito."""
+        if not PU_SIMULATORE.is_file():
+            self.say(f"Non trovo {PU_SIMULATORE}")
+            return
+        try:
+            os.startfile(str(PU_SIMULATORE)) if sys.platform == "win32" else webbrowser.open(PU_SIMULATORE.as_uri())
+            self.minimize_soon()
+        except Exception as exc:
+            self.say(f"Simulatore cellulari non aperto: {exc}")
 
     def open_facebook(self) -> None:
         """FB: apre la pagina Facebook "Menu rosticcerie" nel browser predefinito."""

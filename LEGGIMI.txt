@@ -2973,3 +2973,18 @@ Copia precedente: backup\Menu_2026-12-13_prima-del-controllo-pagina.py
 aziendale: me/accounts le restituisce solo se il codice ha anche il permesso business_management.
 Aggiunto business_management alla guida Facebook\Collegamento-Facebook.txt e ai messaggi di
 facebook_connect. Ricollegata la Pagina Menu rosticcerie (id 1314723505068190) il 14/12/2026.
+
+- 18/12/2026: MONITOR, DUE PULSANTI GIALLI IN FONDO (riga 5, larghi metà riga ciascuno) per Putignano Utile
+  (cartella C:\Dropbox\Prog\Servizi, costanti PU_CARTELLA e PU_URL in Monitor.py):
+  * "Pubblica-PU" (publish_pu): lancia .Pubblica.bat nella cartella Servizi, in una finestra propria
+    intitolata "Putignano Utile - pubblicazione" che si chiude da sola alla fine; se un'altra
+    pubblicazione di Putignano Utile e' in corso, il .bat aspetta che finisca (blocco in C:\Temp).
+    L'esito si legge in Servizi\Pubblica-log.txt.
+  * "PU" (open_pu): apre Putignano Utile online (https://sebastiano-mazzarisi.github.io/putignano-utile/)
+    nel browser predefinito.
+  * "iPhone" (open_simulator, aggiunto lo stesso giorno, terzo pulsante giallo): apre con il browser
+    predefinito Servizi\Simulatore-cellulari.html, la simulazione di Putignano Utile su iPhone, Android
+    e schermo del PC affiancati (costante PU_SIMULATORE).
+  Dopo ognuno dei tre pulsanti gialli (se l'avvio riesce) il Monitor si riduce a icona (minimize_soon):
+  si riapre con un clic sulla sua icona nella barra delle applicazioni.
+  Per vedere i pulsanti nuovi bisogna chiudere e riaprire il Monitor (Monitor.bat).
