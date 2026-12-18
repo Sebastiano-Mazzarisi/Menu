@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-17",
+  "data": "2026-12-18",
   "fonte": "https://www.paneeco.it/menu",
   "sezioni": [
     {
@@ -29,11 +29,6 @@
           "nome": "Sfoglia di mozzarella con prosciutto cotto, insalata e philadelphia",
           "prezzo": "€1.70",
           "descrizione": "Al pezzo"
-        },
-        {
-          "nome": "Funghi pleurotus con bresaola, rucola e grana",
-          "prezzo": "€6.50",
-          "descrizione": ""
         },
         {
           "nome": "Orzo con caponata di verdure",
@@ -66,27 +61,22 @@
       "titolo": "Primi Piatti del giorno",
       "piatti": [
         {
-          "nome": "Penne all'arrabbiata",
+          "nome": "Rigatoni all'amatriciana",
           "prezzo": "€6.50",
-          "descrizione": "Salsa di pomodoro, olio e peperoncino"
+          "descrizione": "Pomodoro, pancetta, vino bianco e cipolla."
         },
         {
-          "nome": "Risotto con zucca e scamorza affumicata",
-          "prezzo": "€7.50",
-          "descrizione": ""
-        },
-        {
-          "nome": "Cavatelli al grano arso con ceci, gamberetti e pomodorino",
+          "nome": "Orecchiette e cime di rapa con pane profumato, acciughe e aglio",
           "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Fricielli colorati con cardoncelli e speck croccante",
-          "prezzo": "€9.00",
+          "nome": "Capunti al vino primitivo con asparagi e gamberetti",
+          "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Zuppa di orzo, lenticchie e ceci",
+          "nome": "Zuppa di ceci",
           "prezzo": "€6.00",
           "descrizione": "Con o senza pasta"
         }
@@ -96,14 +86,14 @@
       "titolo": "Secondi piatti del giorno",
       "piatti": [
         {
-          "nome": "Trancio di baccalà con olive e pomodori",
+          "nome": "Trancio di baccalà alla pizzaiola gratinato",
           "prezzo": "€8.50",
-          "descrizione": ""
+          "descrizione": "Pomodorini, capperi, olive , formaggio e pan grattato."
         },
         {
-          "nome": "Spezzatino di capocollo con patate",
+          "nome": "Bocconcini di capocollo all'ortolana",
           "prezzo": "€7.50",
-          "descrizione": ""
+          "descrizione": "Patate, zucchine, sedano, carote e cipolla."
         },
         {
           "nome": "Baccalà fritto",
