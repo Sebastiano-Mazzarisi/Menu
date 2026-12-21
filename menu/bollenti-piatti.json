@@ -1,0 +1,86 @@
+{
+  "data": "2026-12-21",
+  "testo": "MENÙ DI LUNEDÌ\nPRIMI PIATTI\n●CICORIA CON POLPETTINE 5,5\n●CAVATELLI CREMOSI CON CECI 5,0\n●MACCHERONI CON PISELLI, CAPOCOLLO DI MARTINA E SALSA DI DATTERINO GIALLO 5,5\n●SPAGHETTI AI FRUTTI DI MARE 6,0\nSECONDI PIATTI\n●POLLI AL GIRARROSTO\n●SPIEDINO DI BOCCONCINO DI POLLO BARDATI CON PANCETTA AL LIMONE\n●STRACCETTI DI STINCO AL FORNO\n●BRACIOLE AL SUGO\n●SALSICCIA DI VITELLO ALLA PIZZAIOLA CON POMODORINI, OLIVE E SCALOGNO\n●MILLEFOGLIE DI VERDURE VEGETARIANO\n●COTOLETTA DI MERLUZZO IMPANATO AL FORNO CON JULIENNE DI CAROTE E FINOCCHI\n●CARPACCIO DI SALMONE AL LIMONE E PREZZEMOLO",
+  "sezioni": [
+    {
+      "titolo": "Menu del giorno",
+      "piatti": [
+        {
+          "nome": "MENÙ DI LUNEDÌ",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "PRIMI PIATTI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●CICORIA CON POLPETTINE 5,5",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●CAVATELLI CREMOSI CON CECI 5,0",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●MACCHERONI CON PISELLI, CAPOCOLLO DI MARTINA E SALSA DI DATTERINO GIALLO 5,5",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●SPAGHETTI AI FRUTTI DI MARE 6,0",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "SECONDI PIATTI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●POLLI AL GIRARROSTO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●SPIEDINO DI BOCCONCINO DI POLLO BARDATI CON PANCETTA AL LIMONE",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●STRACCETTI DI STINCO AL FORNO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●BRACIOLE AL SUGO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●SALSICCIA DI VITELLO ALLA PIZZAIOLA CON POMODORINI, OLIVE E SCALOGNO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●MILLEFOGLIE DI VERDURE VEGETARIANO",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●COTOLETTA DI MERLUZZO IMPANATO AL FORNO CON JULIENNE DI CAROTE E FINOCCHI",
+          "prezzo": "",
+          "descrizione": ""
+        },
+        {
+          "nome": "●CARPACCIO DI SALMONE AL LIMONE E PREZZEMOLO",
+          "prezzo": "",
+          "descrizione": ""
+        }
+      ]
+    }
+  ]
+}
