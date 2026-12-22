@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-21",
+  "data": "2026-12-22",
   "fonte": "https://www.paneeco.it/menu",
   "sezioni": [
     {
@@ -31,11 +31,6 @@
           "descrizione": "Melanzane, carote, zucchina e peperoni"
         },
         {
-          "nome": "Cous cous con bresaola e verdurine",
-          "prezzo": "€5.50",
-          "descrizione": "Zucchine, melanzane e peperoni."
-        },
-        {
           "nome": "Insalata di pollo con prosciutto cotto, insalata e insalatina in aceto",
           "prezzo": "€5.50",
           "descrizione": ""
@@ -49,6 +44,11 @@
           "nome": "Insalata di mare",
           "prezzo": "€6.50",
           "descrizione": "Polpo, seppie, gamberetti, polpa di granchio, sedano, olive e acetelli"
+        },
+        {
+          "nome": "Cime di rapa al vapore",
+          "prezzo": "€6.50",
+          "descrizione": ""
         }
       ]
     },
@@ -56,27 +56,27 @@
       "titolo": "Primi Piatti del giorno",
       "piatti": [
         {
-          "nome": "Penne all'arrabbiata",
+          "nome": "Spaghetti alla carbonara",
           "prezzo": "€6.50",
-          "descrizione": "Salsa di pomodoro, olio e peperoncino"
-        },
-        {
-          "nome": "Risotto con vellutata di zucca e stracciatella",
-          "prezzo": "€8.00",
           "descrizione": ""
         },
         {
-          "nome": "Cavatelli al grano arso con ragù di baccalà",
-          "prezzo": "€8.50",
-          "descrizione": "Con pomodoro, capperi e olive."
+          "nome": "Risotto con asparagi e zafferano",
+          "prezzo": "€7.50",
+          "descrizione": ""
         },
         {
-          "nome": "Fricielli colorati con funghi cardoncelli, salsiccia e pomodorino",
+          "nome": "Fusilli con tonno, capperi e olive in bianco",
+          "prezzo": "€8.50",
+          "descrizione": ""
+        },
+        {
+          "nome": "Orecchiette con cavolfiore e salsiccia a punta di coltello",
           "prezzo": "€9.00",
           "descrizione": ""
         },
         {
-          "nome": "Zuppa di ceci",
+          "nome": "Zuppa di fagioli cannellini",
           "prezzo": "€6.00",
           "descrizione": "Con o senza pasta"
         }
@@ -86,12 +86,7 @@
       "titolo": "Secondi piatti del giorno",
       "piatti": [
         {
-          "nome": "Bocconcini di pollo agli agrumi con scaglie di mandorle",
-          "prezzo": "€7.50",
-          "descrizione": ""
-        },
-        {
-          "nome": "Filetto di cernia gratinato con pomodorino",
+          "nome": "Trancio di baccalà gratinato con battuto di olive e capperi",
           "prezzo": "€8.50",
           "descrizione": ""
         },
