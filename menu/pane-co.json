@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-22",
+  "data": "2026-12-23",
   "fonte": "https://www.paneeco.it/menu",
   "sezioni": [
     {
@@ -16,8 +16,8 @@
           "descrizione": ""
         },
         {
-          "nome": "Funghi pleurotus con bresaola, rucola e grana",
-          "prezzo": "€6.50",
+          "nome": "Cavolfiore gratinato con besciamella e formaggio",
+          "prezzo": "€5.50",
           "descrizione": ""
         },
         {
@@ -36,6 +36,11 @@
           "descrizione": ""
         },
         {
+          "nome": "Cous cous con bresaola e verdurine",
+          "prezzo": "€5.50",
+          "descrizione": "Zucchine, carote, melanzane e peperoni."
+        },
+        {
           "nome": "Riso venere e riso basmati con zucchina, gamberetti e mais",
           "prezzo": "€6.50",
           "descrizione": ""
@@ -44,11 +49,6 @@
           "nome": "Insalata di mare",
           "prezzo": "€6.50",
           "descrizione": "Polpo, seppie, gamberetti, polpa di granchio, sedano, olive e acetelli"
-        },
-        {
-          "nome": "Cime di rapa al vapore",
-          "prezzo": "€6.50",
-          "descrizione": ""
         }
       ]
     },
@@ -56,27 +56,27 @@
       "titolo": "Primi Piatti del giorno",
       "piatti": [
         {
-          "nome": "Spaghetti alla carbonara",
+          "nome": "Pasta e patate con provola alla napoletana",
           "prezzo": "€6.50",
           "descrizione": ""
         },
         {
-          "nome": "Risotto con asparagi e zafferano",
+          "nome": "Risotto con vellutata di zucca e speck croccante",
           "prezzo": "€7.50",
           "descrizione": ""
         },
         {
-          "nome": "Fusilli con tonno, capperi e olive in bianco",
+          "nome": "Orecchiette e cime di rapa con pane profumato, acciughe e aglio",
           "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Orecchiette con cavolfiore e salsiccia a punta di coltello",
-          "prezzo": "€9.00",
+          "nome": "Cavatelli al grano arso con cozze e fagioli",
+          "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Zuppa di fagioli cannellini",
+          "nome": "Zuppa di lenticchie",
           "prezzo": "€6.00",
           "descrizione": "Con o senza pasta"
         }
@@ -86,9 +86,14 @@
       "titolo": "Secondi piatti del giorno",
       "piatti": [
         {
-          "nome": "Trancio di baccalà gratinato con battuto di olive e capperi",
+          "nome": "Bombette di capocollo alla contadina",
+          "prezzo": "€7.50",
+          "descrizione": "5 pezzi Carote, zucchine, sedano e cipolla."
+        },
+        {
+          "nome": "Filetto di merluzzo gratinato con zucchina",
           "prezzo": "€8.50",
-          "descrizione": ""
+          "descrizione": "Con pan grattato e formaggio."
         },
         {
           "nome": "Baccalà fritto",
