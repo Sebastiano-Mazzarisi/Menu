@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-23",
+  "data": "2026-12-24",
   "fonte": "https://www.paneeco.it/menu",
   "sezioni": [
     {
@@ -56,27 +56,27 @@
       "titolo": "Primi Piatti del giorno",
       "piatti": [
         {
-          "nome": "Pasta e patate con provola alla napoletana",
+          "nome": "Pennette all'arrabbiata",
           "prezzo": "€6.50",
+          "descrizione": "Salsa di pomodoro, olio e peperoncino"
+        },
+        {
+          "nome": "Fricielli colorati con pesto di pomodori secchi (base ricotta) e capocollo croccante",
+          "prezzo": "€8.00",
           "descrizione": ""
         },
         {
-          "nome": "Risotto con vellutata di zucca e speck croccante",
-          "prezzo": "€7.50",
-          "descrizione": ""
-        },
-        {
-          "nome": "Orecchiette e cime di rapa con pane profumato, acciughe e aglio",
+          "nome": "Orecchiette con cavolfiore e pancetta",
           "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Cavatelli al grano arso con cozze e fagioli",
+          "nome": "Risotto con tocchetti di patate, gamberetti e timo fresco",
           "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Zuppa di lenticchie",
+          "nome": "Minestra di piselli",
           "prezzo": "€6.00",
           "descrizione": "Con o senza pasta"
         }
@@ -86,14 +86,14 @@
       "titolo": "Secondi piatti del giorno",
       "piatti": [
         {
-          "nome": "Bombette di capocollo alla contadina",
-          "prezzo": "€7.50",
-          "descrizione": "5 pezzi Carote, zucchine, sedano e cipolla."
+          "nome": "Filetto di platessa gratinato con zucchina",
+          "prezzo": "€8.50",
+          "descrizione": "Pan grattato, formaggio, prezzemolo."
         },
         {
-          "nome": "Filetto di merluzzo gratinato con zucchina",
-          "prezzo": "€8.50",
-          "descrizione": "Con pan grattato e formaggio."
+          "nome": "Scaloppe di capocollo al limone",
+          "prezzo": "",
+          "descrizione": "2 pezzi"
         },
         {
           "nome": "Baccalà fritto",
