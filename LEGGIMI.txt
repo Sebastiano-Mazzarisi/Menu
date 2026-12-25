@@ -757,6 +757,10 @@ ai_available (Ollama acceso e con il modello?), ai_settings. Manuale: Manuale-Le
   "lettura_ia": {"correggi": false}. Dopo, valgono comunque le "correzioni_ocr" di locali.json.
   (Prima prova scartata: chiedere al modello di riscrivere tutto il menu corretto non funziona,
   lo rimanda identico.)
+- RICETTARIO (dal 25/12/2026): Ricettario.py + ricettario.json (piatti e prezzi soliti di fantasia,
+  santantonio, michela). In menu_photo_text: ai_lines -> leggi_a_mano = con_ricettario, ai_correct,
+  con_ricettario. ai_lines, per questi locali, ingrandisce la foto (AI_LATO) e aggiunge alla
+  domanda i piatti soliti (AI_PROMPT_PIATTI); memoria in ocr.json con chiave "ia2:". Senza i due file tutto funziona come prima. Manuale: Manuale-Lettore-IA.txt.
 - Prova su una foto: python Menu.py --leggi-ia menu\fantasia.jpg  (mostra testo letto, testo
   corretto e righe cambiate; aggiungere --rileggi per rileggere la foto anche se già in memoria).
   Oppure doppio clic su Prova-correzione-IA.bat.

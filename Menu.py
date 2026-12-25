@@ -1317,6 +1317,11 @@ AI_PROMPT = (
     "più probabile. Non aggiungere niente che non sia scritto: niente commenti, niente "
     "spiegazioni, niente elenchi puntati, niente grassetti. Se nella foto non c'è un menu "
     "scritto rispondi soltanto: " + AI_NONE)
+AI_PROMPT_PIATTI = (      # aggiunta per i locali che hanno i loro piatti soliti in ricettario.json
+    "\nQuesto locale scrive spesso questi piatti: {piatti}.\nSe la scritta che vedi è uno di questi "
+    "piatti usa quel nome; se è un piatto diverso trascrivi quello che vedi. Non scrivere MAI "
+    "piatti che nella foto non ci sono.")
+AI_LATO = 1500            # con i piatti soliti la foto si porta a questa misura: il gesso si legge meglio
 _ai_state: dict[str, Any] = {}
 
 
@@ -1371,12 +1376,23 @@ def clean_ai_reply(reply: str) -> str:
     return "\n".join(kept).strip()
 
 
-def ai_lines(path: Path, force: bool = False) -> str:
-    """Testo del menu letto dalla foto con il modello di Ollama, RIGA PER RIGA. "" se non si può."""
+def piatti_soliti(locale: str) -> str:
+    """I piatti che il locale scrive di solito (ricettario.json), da suggerire all'IA. "" se non ci sono."""
+    try:
+        import Ricettario
+        return Ricettario.elenco_per_ia(locale) if locale else ""
+    except Exception:
+        return ""
+
+
+def ai_lines(path: Path, force: bool = False, locale: str = "") -> str:
+    """Testo del menu letto dalla foto con il modello di Ollama, RIGA PER RIGA. "" se non si può.
+    Se del locale si conoscono i piatti soliti, la foto viene ingrandita e l'IA li riceve come aiuto."""
     settings = ai_settings()
     if not settings.get("attiva", True) or not path or not path.exists():
         return ""
-    key = "ia1:" + settings["modello"] + ":" + file_hash(path)
+    piatti = piatti_soliti(locale)
+    key = ("ia2:" if piatti else "ia1:") + settings["modello"] + ":" + file_hash(path)
     cache = read_json(OCR_CACHE, {})
     if key in cache and not force:
         return cache[key]
@@ -1384,11 +1400,16 @@ def ai_lines(path: Path, force: bool = False) -> str:
         return ""
     import base64
     try:  # foto non più grande di 1600 punti: il modello legge bene ed è più veloce
-        from PIL import Image
+        from PIL import Image, ImageOps
         import io
         with Image.open(path) as picture:
             picture = picture.convert("RGB")
-            picture.thumbnail((1600, 1600))
+            if piatti:
+                scala = AI_LATO / max(picture.size)
+                picture = picture.resize((round(picture.width * scala), round(picture.height * scala)), Image.LANCZOS)
+                picture = ImageOps.autocontrast(picture, cutoff=1)
+            else:
+                picture.thumbnail((1600, 1600))
             buffer = io.BytesIO()
             picture.save(buffer, "JPEG", quality=92)
             data = buffer.getvalue()
@@ -1396,7 +1417,8 @@ def ai_lines(path: Path, force: bool = False) -> str:
         data = path.read_bytes()
     started = time.time()
     try:
-        reply = ollama_chat(settings, AI_PROMPT, [base64.b64encode(data).decode("ascii")])
+        domanda = AI_PROMPT + (AI_PROMPT_PIATTI.format(piatti=piatti) if piatti else "")
+        reply = ollama_chat(settings, domanda, [base64.b64encode(data).decode("ascii")])
     except Exception as exc:
         print(f"  Lettura IA non riuscita ({path.name}): {exc}")
         return ""
@@ -1584,6 +1606,25 @@ def real_words(text: str) -> int:
     return len(re.findall(r"[A-Za-zÀ-ÿ]{3,}", text or ""))
 
 
+def con_ricettario(testo: str, locale: str, note: list[str] | None = None) -> str:
+    """Riconosce i piatti soliti del locale nel testo letto dall'IA (Ricettario.py + ricettario.json):
+    unisce le righe spezzate, scrive i nomi giusti, toglie i prezzi improbabili. Se il modulo o il
+    file mancano, o qualcosa va storto, il testo resta com'è."""
+    try:
+        import Ricettario
+        return Ricettario.riconosci(testo, locale, note_uscita=note,
+                                    vere=[w.upper() for w in PAROLE_VERE_BASE]) or testo
+    except Exception as exc:
+        print(f"  Ricettario non usato: {exc}")
+        return testo
+
+
+def leggi_a_mano(letto: str, locale: str) -> str:
+    """Dal testo letto dall'IA a quello da pubblicare: ricettario, correzione delle parole rimaste
+    (IA), di nuovo ricettario (così un piatto riconosciuto non può essere rovinato dalla correzione)."""
+    return con_ricettario(ai_correct(con_ricettario(letto, locale)), locale)
+
+
 def menu_photo_text(path: Path | None, shop: dict[str, Any]) -> str:
     """Testo del MENU scritto nella foto, riga per riga, per il pulsante "Testo" del sito, il
     riassunto e la ricerca di Putignano Utile: OCR di Windows e, per i menu scritti a mano o quando
@@ -1594,9 +1635,9 @@ def menu_photo_text(path: Path | None, shop: dict[str, Any]) -> str:
     a_mano = rules.get("attivo", True) is False or rules.get("lettore") == "ia"
     text = "" if a_mano else ocr_lines(path)
     if a_mano or real_words(text) < AI_MIN_WORDS:
-        letto = ai_lines(path)
+        letto = ai_lines(path, locale=shop.get("id", ""))
         if real_words(letto) > real_words(text):
-            return ai_correct(letto)
+            return leggi_a_mano(letto, shop.get("id", ""))
     return text
 
 
@@ -9629,7 +9670,8 @@ def main() -> None:
             print("Installa Ollama da https://ollama.com e lancia Installa-lettore-IA.bat")
             return
         print(f"Leggo {foto} con {settings['modello']} (la prima volta può volerci qualche minuto)...")
-        text = ai_lines(foto, force=args.leggi_ia_rileggi)
+        locale = next((k for k in ("fantasia", "santantonio", "michela") if k in str(foto).lower()), "")
+        text = ai_lines(foto, force=args.leggi_ia_rileggi, locale=locale)
         print("----- testo letto -----")
         print(text or "(nessun menu letto)")
         if text:
@@ -9643,6 +9685,13 @@ def main() -> None:
                 print(f"  {a}  ->  {b}")
             if not changes:
                 print("  nessuna")
+            if locale:
+                note: list[str] = []
+                print(f"----- testo pubblicato, con i piatti soliti di {locale} (ricettario.json) -----")
+                print(leggi_a_mano(text, locale))
+                con_ricettario(text, locale, note)
+                print("----- che cosa ha riconosciuto -----")
+                print("\n".join("  " + n for n in note) or "  niente da cambiare")
         return
     if args.ocr:
         text = ocr_image(Path(args.ocr))

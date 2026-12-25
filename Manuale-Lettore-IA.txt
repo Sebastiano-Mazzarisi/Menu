@@ -44,6 +44,27 @@ il programma le sostituisce. Per sicurezza una correzione viene usata solo se:
 Anche la correzione si fa una volta sola per ogni foto (meno di un minuto).
 Per vedere cosa ha proposto l'IA e cosa è stato accettato: dati\correzione-ia-ultima.txt
 
+RICETTARIO: I PIATTI SOLITI DI OGNI ROSTICCERIA (dal 25/12/2026)
+Fantasia, Forno Sant'Antonio e Le delizie di Michela scrivono quasi sempre gli stessi piatti.
+Il file ricettario.json li elenca (presi dalle foto dell'archivio) e Ricettario.py li confronta
+con quello che ha letto l'IA. Lo fa Menu.py da solo, a ogni foto nuova:
+- ingrandisce la foto e da' all'IA l'elenco dei piatti soliti, cosi' riconosce la grafia;
+- unisce le righe spezzate ("TRUOLO DI TONNO IN" + "CROSTA DI OLIVE"
+  diventa "TRANCIO DI TONNO IN CROSTA DI OLIVE");
+- scrive il nome giusto del piatto, se la somiglianza e' abbastanza alta;
+- lascia com'e' un piatto nuovo, correggendo solo le parole quasi giuste;
+- toglie un prezzo diverso da quelli soliti del piatto (col gesso 4 e 6 si confondono):
+  meglio nessun prezzo che un prezzo sbagliato. Se una rosticceria cambia i prezzi, vanno
+  aggiornati in ricettario.json, altrimenti nel testo non compaiono.
+AGGIUNGERE UN PIATTO: apri ricettario.json con il Blocco note, cerca il locale e la sezione
+(PRIMI, SECONDI, ...) e aggiungi il piatto tra virgolette, con la virgola dopo il precedente.
+I prezzi soliti, se vuoi, vanno dopo una barra: "TRIPPA IN UMIDO|6" (oppure |4,5).
+PROVARE SU UN TESTO:  python Ricettario.py fantasia testo.txt
+  (fantasia, santantonio o michela; mostra il menu sistemato e che cosa ha riconosciuto).
+SPEGNERLO: basta rinominare ricettario.json. Menu continua come prima.
+LIMITE: un piatto nuovo molto simile a uno solito puo' essere scambiato per quello
+(es. "PEPERONI RIPIENI" diventa "PEPERONE RIPIENO"). La foto del menu resta sempre quella vera.
+
 PROVA A MANO SU UNA FOTO
    doppio clic su Prova-correzione-IA.bat  (prova sulla foto di Fantasia)
 oppure
