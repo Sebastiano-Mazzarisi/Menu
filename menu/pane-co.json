@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-24",
+  "data": "2026-12-25",
   "fonte": "https://www.paneeco.it/menu",
   "sezioni": [
     {
@@ -16,6 +16,11 @@
           "descrizione": ""
         },
         {
+          "nome": "Bietole al vapore",
+          "prezzo": "€5.50",
+          "descrizione": ""
+        },
+        {
           "nome": "Cavolfiore gratinato con besciamella e formaggio",
           "prezzo": "€5.50",
           "descrizione": ""
@@ -26,9 +31,9 @@
           "descrizione": "Al pezzo"
         },
         {
-          "nome": "Orzo con caponata di verdure",
+          "nome": "Farro con caponata di verdure",
           "prezzo": "€5.50",
-          "descrizione": "Melanzane, carote, zucchina e peperoni"
+          "descrizione": "Melanzane, zucchina, carote e peperoni."
         },
         {
           "nome": "Insalata di pollo con prosciutto cotto, insalata e insalatina in aceto",
@@ -56,27 +61,27 @@
       "titolo": "Primi Piatti del giorno",
       "piatti": [
         {
-          "nome": "Pennette all'arrabbiata",
+          "nome": "Penne alla boscaiola",
           "prezzo": "€6.50",
-          "descrizione": "Salsa di pomodoro, olio e peperoncino"
-        },
-        {
-          "nome": "Fricielli colorati con pesto di pomodori secchi (base ricotta) e capocollo croccante",
-          "prezzo": "€8.00",
           "descrizione": ""
         },
         {
-          "nome": "Orecchiette con cavolfiore e pancetta",
+          "nome": "Gnocchi di patate con gorgonzola e pistacchi",
           "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Risotto con tocchetti di patate, gamberetti e timo fresco",
+          "nome": "Orecchiette e cime di rapa con pane profumato, acciughe e aglio",
           "prezzo": "€8.50",
           "descrizione": ""
         },
         {
-          "nome": "Minestra di piselli",
+          "nome": "Risotto con gamberetti e radicchio",
+          "prezzo": "€8.50",
+          "descrizione": ""
+        },
+        {
+          "nome": "Zuppa di lenticchie",
           "prezzo": "€6.00",
           "descrizione": "Con o senza pasta"
         }
@@ -91,8 +96,8 @@
           "descrizione": "Pan grattato, formaggio, prezzemolo."
         },
         {
-          "nome": "Scaloppe di capocollo al limone",
-          "prezzo": "",
+          "nome": "Scaloppe di lonza con funghi misti",
+          "prezzo": "€7.50",
           "descrizione": "2 pezzi"
         },
         {
